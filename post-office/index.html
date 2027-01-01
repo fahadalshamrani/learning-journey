@@ -1421,5 +1421,148 @@ button.mail-row:hover{background:#f2f9ff}
   show(0);
 })();
 </script>
+
+<!--passport-voice-v2-->
+<style id="ppStyle">
+#printPassportArea{display:none}
+@media print{body>*{display:none!important}#printPassportArea{display:block!important}@page{size:A4 landscape;margin:10mm}}
+.pp-wrap{direction:rtl;font-family:Tajawal,Arial,sans-serif;color:#12314d}
+.pp-book{display:flex;border:6px solid #0b5d3b;border-radius:18px;overflow:hidden;background:#fffdf4;min-height:150mm}
+.pp-page{flex:1;padding:22px;position:relative}
+.pp-page:first-child{border-left:3px dashed #c9a227;background:linear-gradient(160deg,#0b5d3b,#083f28);color:#f7e7a8;text-align:center}
+.pp-page:last-child{background:repeating-linear-gradient(0deg,#fffdf4,#fffdf4 26px,#f3ecd2 27px)}
+.pp-kingdom{font-size:30px;font-weight:800;color:#f7e7a8}
+.pp-sub{font-size:19px;font-weight:700;color:#fff;margin-top:6px}
+.pp-edu{display:inline-block;margin-top:14px;border:2px solid #f7e7a8;border-radius:999px;padding:3px 16px;font-weight:800}
+.pp-emblem{font-size:64px;margin:16px 0}
+.pp-field{border-bottom:2px dotted #c9a227;padding:9px 2px;font-size:17px}
+.pp-field small{display:block;color:#7a6414;font-weight:700}
+.pp-stamp{position:absolute;left:26px;bottom:34px;width:150px;height:150px;border:4px double #1d6fb8;border-radius:50%;color:#1d6fb8;transform:rotate(-12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:10px;opacity:.88;background:rgba(255,255,255,.35)}
+.pp-stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pp-stamps span{border:2px solid #0b5d3b;color:#0b5d3b;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.pp-stamps span.done{background:#0b5d3b;color:#fff}
+#voiceToast{position:fixed;bottom:18px;right:18px;z-index:10000;background:#12314d;color:#fff;border-radius:14px;padding:10px 16px;font-weight:700;display:none;max-width:85vw}
+</style>
+<script>
+(function(){
+"use strict";
+var ALL=[["network-gate","🌐 بوابة الشبكة"],["post-office","✉️ مكتب البريد"],["safety-shield","🛡️ درع الأمان"],["decision-room","⚖️ غرفة القرار"],["charts-observatory","📊 مرصد المخططات"],["ideas-theatre","🎭 مسرح الأفكار"],["media-studio","🎬 استوديو الوسائط"],["robot-workshop","🤖 ورشة الروبوت"],["ai-lab","🧠 مختبر الذكاء الاصطناعي"]];
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():"";}
+function studentName(){
+ var ids=["studentName","nameInput"],v="";
+ for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim()){v=e.value.trim();break;}}
+ if(!v){v=txt("passportName")||txt("ppName");}
+ if(!v||v==="—"||v==="-")v="طالب المدينة";
+ return v;
+}
+function stationName(){return document.title.split("–")[0].split("-")[0].trim();}
+function passportHTML(){
+ var name=studentName(),station=stationName();
+ var title=txt("passportTitle")||"مستكشف مدينة";
+ var stars=txt("passportStars")||"⭐";
+ var today=new Date().toLocaleDateString("ar-SA-u-ca-gregory",{year:"numeric",month:"long",day:"numeric"});
+ var stamps=ALL.map(function(s){
+   var done=station.indexOf(s[1].replace(/^\S+\s/,""))>-1;
+   return '<span class="'+(done?"done":"")+'">'+esc(s[1])+(done?" ✓":"")+"</span>";
+ }).join("");
+ return '<div class="pp-wrap"><div class="pp-book">'
+ +'<div class="pp-page"><div class="pp-kingdom">المملكة العربية السعودية</div>'
+ +'<div class="pp-sub">جواز مدينة المهارات الرقمية</div><div class="pp-emblem">🌴</div>'
+ +'<div class="pp-edu">نسخة تعليمية</div>'
+ +'<p style="margin-top:16px;font-weight:700">رحلة التعلم · مهارات رقمية · أول متوسط</p>'
+ +'<p>إعداد: أ/فهد الشمراني</p></div>'
+ +'<div class="pp-page"><h2 style="color:#0b5d3b;margin:0 0 8px">صفحة البيانات والأختام</h2>'
+ +'<div class="pp-field"><small>اسم حامل الجواز</small><b>'+esc(name)+'</b></div>'
+ +'<div class="pp-field"><small>اللقب</small><b>'+esc(title)+'</b></div>'
+ +'<div class="pp-field"><small>المحطة</small><b>'+esc(station)+'</b></div>'
+ +'<div class="pp-field"><small>النجوم</small><b>'+esc(stars)+'</b></div>'
+ +'<div class="pp-stamps">'+stamps+'</div>'
+ +'<div class="pp-stamp"><span>'+esc(name)+'</span><span>'+esc(station)+'</span><span>'+esc(today)+'</span><span>أُنجزت ✓</span></div>'
+ +'</div></div></div>';
+}
+function standalone(){
+ return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>جواز مدينة المهارات الرقمية</title><style>'
+ +document.getElementById("ppStyle").textContent
+ +'body{margin:24px;background:#e8f7ff}.pp-wrap{max-width:1000px;margin:auto}</style></head><body>'
+ +passportHTML()+'<script>window.onload=function(){window.print();}<\/script></body></html>';
+}
+function downloadPassport(){
+ var blob=new Blob([standalone()],{type:"text/html;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="جواز-مدينة-المهارات-الرقمية.html";document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
+}
+function printPassport(){
+ var area=document.getElementById("printPassportArea");
+ if(!area){area=document.createElement("div");area.id="printPassportArea";document.body.appendChild(area);}
+ area.innerHTML=passportHTML();
+ try{window.print();}catch(e){downloadPassport();}
+}
+function hook(id,fn){var b=document.getElementById(id);if(!b)return;
+ b.addEventListener("click",function(ev){ev.preventDefault();ev.stopImmediatePropagation();fn();},true);}
+hook("printPassportBtn",printPassport);
+hook("downloadPassportBtn",downloadPassport);
+
+/* ---------- الصوت ---------- */
+var speaking=false,btn=document.getElementById("navSound");
+if(!btn){btn=document.createElement("button");btn.id="navSound";btn.type="button";
+ btn.textContent="🔊 اقرأ لي";
+ btn.style.cssText="position:fixed;top:14px;left:14px;z-index:9998;background:#fff;border:3px solid #ffd23f;border-radius:999px;padding:8px 18px;font-weight:800;font-family:Tajawal,sans-serif;cursor:pointer";
+ document.body.appendChild(btn);}
+function toast(msg){var t=document.getElementById("voiceToast");
+ if(!t){t=document.createElement("div");t.id="voiceToast";document.body.appendChild(t);}
+ t.textContent=msg;t.style.display="block";setTimeout(function(){t.style.display="none";},3500);}
+function cleanText(s){return String(s||"")
+ .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu," ")
+ .replace(/[⭐★✓←→⬅➡•·|_~^]/g," ").replace(/\s+/g," ").trim();}
+function visibleText(){
+ var secs=document.querySelectorAll("section,.screen"),cur=null,i;
+ for(i=0;i<secs.length;i++){var st=getComputedStyle(secs[i]);
+  if(st.display!=="none"&&st.visibility!=="hidden"&&secs[i].offsetParent!==null){cur=secs[i];}}
+ var root=cur||document.body,parts=[];
+ var h=root.querySelector("h1,h2");if(h)parts.push(h.textContent);
+ var b=root.querySelector(".bubble p,.bubble-main,.bubble");if(b)parts.push(b.textContent);
+ if(!parts.length)parts.push(root.innerText||"");
+ return cleanText(parts.join(". ")).slice(0,600);
+}
+var KNOWN=["majed","tarik","mariam","laila","salma","hoda","amira","naayf"];
+function pickVoice(voices){
+ var best=null,bestScore=-1;
+ voices.forEach(function(v){
+  var lang=(v.lang||"").toLowerCase().replace("_","-"),name=(v.name||"").toLowerCase(),score=-1;
+  if(lang==="ar-sa")score=100;else if(lang.indexOf("ar")===0)score=60;
+  if(score<0)return;
+  KNOWN.forEach(function(k){if(name.indexOf(k)>-1)score+=30;});
+  if(/google|microsoft|apple/.test(name))score+=5;
+  if(score>bestScore){bestScore=score;best=v;}
+ });
+ return best;
+}
+function speak(){
+ if(!("speechSynthesis" in window)){toast("الصوت غير متاح في هذا المتصفح");return;}
+ if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent="🔊 اقرأ لي";return;}
+ var voices=speechSynthesis.getVoices();
+ function go(vs){
+  var voice=pickVoice(vs);
+  if(!voice){toast("لا يوجد صوت عربي في جهازك، فعّل صوتًا عربيًا من إعدادات الجهاز");return;}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(visibleText());
+  u.voice=voice;u.lang=voice.lang||"ar-SA";u.rate=0.92;u.pitch=1;
+  u.onend=u.onerror=function(){speaking=false;btn.textContent="🔊 اقرأ لي";};
+  speaking=true;btn.textContent="⏹ إيقاف القراءة";
+  speechSynthesis.speak(u);
+ }
+ if(voices&&voices.length){go(voices);}
+ else{
+  var done=false;
+  speechSynthesis.onvoiceschanged=function(){if(done)return;done=true;go(speechSynthesis.getVoices());};
+  setTimeout(function(){if(done)return;done=true;go(speechSynthesis.getVoices());},900);
+ }
+}
+btn.addEventListener("click",function(ev){ev.preventDefault();ev.stopImmediatePropagation();speak();},true);
+window.__passportHTML=passportHTML;window.__pickVoice=pickVoice;window.__cleanText=cleanText;
+})();
+</script>
 </body>
 </html>
