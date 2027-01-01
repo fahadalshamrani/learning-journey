@@ -276,7 +276,7 @@ footer{text-align:center;padding:8px 16px 34px;color:#2b6a92;font-weight:700;lin
 </div>
 <footer>
   <div style="font-size:30px;letter-spacing:6px">🏠🏫🏢🚂🌳</div>
-  <p>عملك يبقى في متصفح جهازك ولا يُرسل إلى خادم.<br>درس تفاعلي من إعداد: فهد</p>
+  <p>عملك يبقى في متصفح جهازك ولا يُرسل إلى خادم.<br>درس تفاعلي من إعداد: أ/فهد الشمراني</p>
 </footer>
 
 <div class="overlay" id="mapOverlay">
@@ -466,7 +466,7 @@ $('openPassportBtn').onclick=()=>{
 };
 $('downloadPassportBtn').onclick=()=>{
   const n=$('passportName').textContent;
-  const txt='جواز مدينة المهارات الرقمية\nحامل الجواز: '+n+'\nاللقب: مستكشف ذكاء\nالنجوم: '+stars+' من 3\nالأختام: '+stations.map(s=>s[1]).join('، ')+'\nدرس تفاعلي من إعداد: فهد';
+  const txt='جواز مدينة المهارات الرقمية\nحامل الجواز: '+n+'\nاللقب: مستكشف ذكاء\nالنجوم: '+stars+' من 3\nالأختام: '+stations.map(s=>s[1]).join('، ')+'\nدرس تفاعلي من إعداد: أ/فهد الشمراني';
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
   a.download='جواز-مدينة-المهارات-الرقمية.txt';a.click();URL.revokeObjectURL(a.href);

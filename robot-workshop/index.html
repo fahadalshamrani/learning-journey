@@ -758,7 +758,7 @@ footer .foot-line{font-weight:900;color:var(--blue-dark);background:rgba(255,255
         <circle cx="858" cy="34" r="20" fill="#ffc93c"/>
       </g>
     </svg>
-    <span class="foot-line">درس تفاعلي من إعداد: فهد</span>
+    <span class="foot-line">درس تفاعلي من إعداد: أ/فهد الشمراني</span>
   </footer>
 </div>
 
@@ -1210,7 +1210,7 @@ footer .foot-line{font-weight:900;color:var(--blue-dark);background:rgba(255,255
       "الاسم: " + studentName(), "اللقب: مهندس المدينة",
       "نجوم التحديات: " + stars + " / 3", "نمو المدينة: 100٪", "", "أختام المحطات:"];
     STATIONS.forEach(function(st){ lines.push("✓ " + st.name); });
-    lines.push("", "درس تفاعلي من إعداد: فهد");
+    lines.push("", "درس تفاعلي من إعداد: أ/فهد الشمراني");
     return lines.join("\n");
   }
   document.getElementById("downloadPassportBtn").addEventListener("click", function(){
@@ -1237,7 +1237,7 @@ footer .foot-line{font-weight:900;color:var(--blue-dark);background:rgba(255,255
       '<h2>' + studentName().replace(/</g, "&lt;") + '</h2>' +
       '<p style="font-size:20px"><b>🏆 مهندس المدينة</b> · نجوم التحديات: ⭐ ' + stars + ' / 3 · نمو المدينة 100٪</p>' +
       '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:20px auto">' + stamps + '</div>' +
-      '<p>درس تفاعلي من إعداد: فهد</p></body></html>';
+      '<p>درس تفاعلي من إعداد: أ/فهد الشمراني</p></body></html>';
     var blob = new Blob([html], {type:"text/html;charset=utf-8"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
