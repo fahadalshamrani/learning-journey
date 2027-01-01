@@ -1422,69 +1422,136 @@ button.mail-row:hover{background:#f2f9ff}
 })();
 </script>
 
-<!--passport-voice-v2-->
+<!--passport-saudi-v3-->
 <style id="ppStyle">
 #printPassportArea{display:none}
-@media print{body>*{display:none!important}#printPassportArea{display:block!important}@page{size:A4 landscape;margin:10mm}}
-.pp-wrap{direction:rtl;font-family:Tajawal,Arial,sans-serif;color:#12314d}
-.pp-book{display:flex;border:6px solid #0b5d3b;border-radius:18px;overflow:hidden;background:#fffdf4;min-height:150mm}
-.pp-page{flex:1;padding:22px;position:relative}
-.pp-page:first-child{border-left:3px dashed #c9a227;background:linear-gradient(160deg,#0b5d3b,#083f28);color:#f7e7a8;text-align:center}
-.pp-page:last-child{background:repeating-linear-gradient(0deg,#fffdf4,#fffdf4 26px,#f3ecd2 27px)}
-.pp-kingdom{font-size:30px;font-weight:800;color:#f7e7a8}
-.pp-sub{font-size:19px;font-weight:700;color:#fff;margin-top:6px}
-.pp-edu{display:inline-block;margin-top:14px;border:2px solid #f7e7a8;border-radius:999px;padding:3px 16px;font-weight:800}
-.pp-emblem{font-size:64px;margin:16px 0}
-.pp-field{border-bottom:2px dotted #c9a227;padding:9px 2px;font-size:17px}
-.pp-field small{display:block;color:#7a6414;font-weight:700}
-.pp-stamp{position:absolute;left:26px;bottom:34px;width:150px;height:150px;border:4px double #1d6fb8;border-radius:50%;color:#1d6fb8;transform:rotate(-12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:10px;opacity:.88;background:rgba(255,255,255,.35)}
-.pp-stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pp-stamps span{border:2px solid #0b5d3b;color:#0b5d3b;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
-.pp-stamps span.done{background:#0b5d3b;color:#fff}
-#voiceToast{position:fixed;bottom:18px;right:18px;z-index:10000;background:#12314d;color:#fff;border-radius:14px;padding:10px 16px;font-weight:700;display:none;max-width:85vw}
+@media print{body>*{display:none!important}#printPassportArea{display:block!important}@page{size:A4 landscape;margin:8mm}}
+.pp-wrap{direction:rtl;font-family:Tajawal,"Segoe UI",Arial,sans-serif;color:#12314d}
+.pp-wrap *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+.pp-book{position:relative;display:table;table-layout:fixed;width:100%;height:178mm;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.25);background:#fdfaf0}
+.pp-book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.28) 45%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.28) 55%,transparent);pointer-events:none;z-index:5}
+.pp-page{display:table-cell;width:50%;vertical-align:top;padding:0;overflow:hidden}
+.pp-inner{position:relative;height:178mm;padding:20px 26px;overflow:hidden}
+.pp-cover .pp-inner{padding-top:30mm}
+/* صفحة الغلاف/الهوية */
+.pp-cover{background:radial-gradient(ellipse at 50% 32%,#127a4a 0%,#0b5d3b 45%,#063d26 100%);color:#e9c766;text-align:center;vertical-align:middle}
+.pp-cover::before{content:"";position:absolute;inset:0;opacity:.14;background:repeating-linear-gradient(45deg,transparent 0 22px,#e9c766 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,#e9c766 22px 23px)}
+.pp-frame{position:absolute;inset:14px;border:2px solid #c9a227;border-radius:6px;pointer-events:none}
+.pp-frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,162,39,.75);border-radius:4px}
+.pp-corner{position:absolute;width:16px;height:16px;border:2px solid #e9c766;transform:rotate(45deg);background:#0b5d3b;z-index:2}
+.pp-kingdom{position:relative;font-size:30px;white-space:nowrap;font-weight:800;color:#f2d98c;line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.pp-kingdom-en{position:relative;font-size:13px;font-weight:700;letter-spacing:4px;color:#e9c766;direction:ltr}
+.pp-emblem{position:relative;margin:14px 0 6px}
+.pp-pass-ar{position:relative;font-size:30px;font-weight:800;color:#f2d98c;line-height:1.5}
+.pp-pass-en{position:relative;font-size:15px;font-weight:700;letter-spacing:9px;color:#e9c766;direction:ltr}
+.pp-divider{position:relative;width:58%;height:2px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:12px 0}
+.pp-edu{position:relative;display:inline-block;border:1.5px solid #e9c766;border-radius:999px;padding:3px 18px;font-weight:800;font-size:14px;color:#fff7dd;background:rgba(0,0,0,.18)}
+.pp-cover-foot{position:relative;margin-top:14px;font-size:14px;font-weight:700;color:#dcefe2;line-height:1.9}
+/* صفحة البيانات */
+.pp-data{background:radial-gradient(circle at 85% 12%,rgba(201,162,39,.16),transparent 42%),repeating-radial-gradient(circle at 50% 130%,transparent 0 26px,rgba(11,93,59,.05) 26px 27px),linear-gradient(160deg,#fffdf4,#f7efd2)}
+.pp-data-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #0b5d3b;padding-bottom:8px;margin-bottom:12px}
+.pp-data-head b{color:#0b5d3b;font-size:17px;white-space:nowrap}
+.pp-data-head span{font-size:10px;letter-spacing:2px;color:#7a6414;font-weight:700;direction:ltr}
+.pp-main{} .pp-clear{clear:both}
+.pp-photo{float:right;width:104px;height:132px;text-align:center;padding-top:14px;border:2px solid #0b5d3b;border-radius:8px;background:linear-gradient(180deg,#dff0e4,#bcdcc6);color:#0b5d3b}
+.pp-photo .pp-initials{display:block;font-size:32px;font-weight:800;line-height:1.3}
+.pp-photo small{font-size:10px;font-weight:700;color:#41614e}
+.pp-fields{margin-right:122px}.pp-fields::after{content:"";display:block;clear:both}
+.pp-field{float:right;width:47%;margin:0 0 10px 3%;border-bottom:1.5px dotted #c9a227;padding-bottom:4px}
+.pp-field.wide{width:97%}
+.pp-field small{display:block;color:#7a6414;font-weight:700;font-size:11.5px}
+.pp-field small i{font-style:normal;direction:ltr;letter-spacing:1px;color:#a3862a}
+.pp-field b{font-size:17px;color:#12314d}
+.pp-field b.mono{font-family:"Courier New",monospace;letter-spacing:2px;direction:ltr;display:inline-block}
+.pp-stamps{margin-top:14px;line-height:2.1}
+.pp-stamps span{display:inline-block;margin:0 0 6px 6px;border:1.5px solid #0b5d3b;color:#0b5d3b;border-radius:999px;padding:2px 11px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.55)}
+.pp-stamps span.done{background:#0b5d3b;color:#f2d98c}
+.pp-stamp{position:absolute;left:20px;bottom:104px;width:134px;height:134px;border:4px double #1d6fb8;border-radius:50%;color:#1d6fb8;transform:rotate(-12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:12px;opacity:.9;background:rgba(255,255,255,.28);z-index:4;line-height:1.55}
+.pp-stamp::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(29,111,184,.65);border-radius:50%}
+.pp-stamp .s-name{font-size:15px}
+.pp-stamp .s-station{font-size:13px}
+.pp-stamp .s-date{font-size:12px;direction:ltr}
+.pp-stamp .s-done{font-size:13px;border-top:1.5px solid rgba(29,111,184,.6);padding-top:2px;margin-top:2px}
+.pp-mrz{position:absolute;left:26px;right:26px;bottom:16px;background:#fffdf4;border-top:2px solid #d8c98a;padding:8px 4px 0;font-family:"Courier New",monospace;font-size:14.5px;font-weight:700;letter-spacing:1.6px;color:#222;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;line-height:1.65}
+.pp-mrz small{display:block;font-family:Tajawal,Arial,sans-serif;letter-spacing:0;font-size:10.5px;color:#7a6414;font-weight:700;direction:rtl;text-align:right}
 </style>
 <script>
 (function(){
 "use strict";
-var ALL=[["network-gate","🌐 بوابة الشبكة"],["post-office","✉️ مكتب البريد"],["safety-shield","🛡️ درع الأمان"],["decision-room","⚖️ غرفة القرار"],["charts-observatory","📊 مرصد المخططات"],["ideas-theatre","🎭 مسرح الأفكار"],["media-studio","🎬 استوديو الوسائط"],["robot-workshop","🤖 ورشة الروبوت"],["ai-lab","🧠 مختبر الذكاء الاصطناعي"]];
-function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var ALL=[["network-gate","🌐","بوابة الشبكة"],["post-office","✉️","مكتب البريد"],["safety-shield","🛡️","درع الأمان"],["decision-room","⚖️","غرفة القرار"],["charts-observatory","📊","مرصد المخططات"],["ideas-theatre","🎭","مسرح الأفكار"],["media-studio","🎬","استوديو الوسائط"],["robot-workshop","🤖","ورشة الروبوت"],["ai-lab","🧠","مختبر الذكاء الاصطناعي"]];
+function esc(s){return String(s||"").replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():"";}
 function studentName(){
  var ids=["studentName","nameInput"],v="";
  for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.value&&e.value.trim()){v=e.value.trim();break;}}
- if(!v){v=txt("passportName")||txt("ppName");}
- if(!v||v==="—"||v==="-")v="طالب المدينة";
+ if(!v)v=txt("passportName")||txt("ppName");
+ if(!v||v==="—"||v==="-"||v==="طالب مدينة المهارات الرقمية")v="طالب المدينة";
  return v;
 }
-function stationName(){return document.title.split("–")[0].split("-")[0].trim();}
+function stationName(){
+ for(var i=0;i<ALL.length;i++){if(document.title.indexOf(ALL[i][2])>-1)return ALL[i][2];}
+ return document.title.split("–")[0].split("-")[0].trim();
+}
+function hash(s){var h=7;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h;}
+function pad(n,l){n=String(n);while(n.length<l)n="0"+n;return n;}
+var TR={"ا":"A","أ":"A","إ":"I","آ":"A","ب":"B","ت":"T","ث":"TH","ج":"J","ح":"H","خ":"KH","د":"D","ذ":"TH","ر":"R","ز":"Z","س":"S","ش":"SH","ص":"S","ض":"D","ط":"T","ظ":"Z","ع":"A","غ":"GH","ف":"F","ق":"Q","ك":"K","ل":"L","م":"M","ن":"N","ه":"H","و":"W","ي":"Y","ى":"A","ة":"H","ؤ":"W","ئ":"Y","ء":""," ":"<"};
+function latin(s){var o="";for(var i=0;i<s.length;i++){var c=s[i];o+=(TR[c]!==undefined?TR[c]:(/[A-Za-z0-9]/.test(c)?c.toUpperCase():"<"));}return o.replace(/<+/g,"<");}
+function mrzLine(s){s=(s+"<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0,44);return s;}
+function emblemSVG(){
+ return '<svg width="128" height="104" viewBox="0 0 128 104" fill="none" stroke="#e9c766" stroke-width="3" stroke-linecap="round" aria-hidden="true">'
+ +'<path d="M64 88 V46" stroke-width="4"/>'
+ +'<path d="M64 46 C50 30 34 26 20 32 M64 46 C54 26 40 18 26 20 M64 44 C62 24 54 12 44 6 M64 44 C66 24 74 12 84 6 M64 46 C74 26 88 18 102 20 M64 46 C78 30 94 26 108 32"/>'
+ +'<circle cx="56" cy="52" r="3.4" fill="#e9c766"/><circle cx="72" cy="52" r="3.4" fill="#e9c766"/><circle cx="64" cy="58" r="3.4" fill="#e9c766"/>'
+ +'<path d="M18 96 C44 84 84 84 110 96" stroke-width="3.4"/>'
+ +'<path d="M14 88 L40 98 M114 88 L88 98" stroke-width="3.4"/>'
+ +'<path d="M10 84 l7 7 M118 84 l-7 7" stroke-width="3.4"/></svg>';
+}
 function passportHTML(){
  var name=studentName(),station=stationName();
  var title=txt("passportTitle")||"مستكشف مدينة";
- var stars=txt("passportStars")||"⭐";
- var today=new Date().toLocaleDateString("ar-SA-u-ca-gregory",{year:"numeric",month:"long",day:"numeric"});
+ var stars=txt("passportStars")||"⭐ 0 من 3";
+ var now=new Date();
+ var todayAr=now.toLocaleDateString("ar-SA-u-ca-gregory",{year:"numeric",month:"long",day:"numeric"});
+ var todayNum=pad(now.getDate(),2)+"/"+pad(now.getMonth()+1,2)+"/"+now.getFullYear();
+ var no="EDU"+pad(hash(name+"|"+station)%1000000,6);
+ var words=name.split(/\s+/),initials=(words[0]?words[0][0]:"ط")+(words[1]?words[1][0]:"");
  var stamps=ALL.map(function(s){
-   var done=station.indexOf(s[1].replace(/^\S+\s/,""))>-1;
-   return '<span class="'+(done?"done":"")+'">'+esc(s[1])+(done?" ✓":"")+"</span>";
+   var done=station===s[2];
+   return '<span class="'+(done?"done":"")+'">'+s[1]+" "+esc(s[2])+(done?" ✓":"")+"</span>";
  }).join("");
+ var mrz1=mrzLine("P<SAU"+latin(name)+"<<DIGITAL<CITY");
+ var mrz2=mrzLine(no+"<"+(hash(name)%10)+"SAU"+String(now.getFullYear()).slice(2)+pad(now.getMonth()+1,2)+pad(now.getDate(),2)+(hash(station)%10)+"<EDU<<<<<<<<<<<<"+(hash(name+station)%10));
  return '<div class="pp-wrap"><div class="pp-book">'
- +'<div class="pp-page"><div class="pp-kingdom">المملكة العربية السعودية</div>'
- +'<div class="pp-sub">جواز مدينة المهارات الرقمية</div><div class="pp-emblem">🌴</div>'
- +'<div class="pp-edu">نسخة تعليمية</div>'
- +'<p style="margin-top:16px;font-weight:700">رحلة التعلم · مهارات رقمية · أول متوسط</p>'
- +'<p>إعداد: أ/فهد الشمراني</p></div>'
- +'<div class="pp-page"><h2 style="color:#0b5d3b;margin:0 0 8px">صفحة البيانات والأختام</h2>'
- +'<div class="pp-field"><small>اسم حامل الجواز</small><b>'+esc(name)+'</b></div>'
- +'<div class="pp-field"><small>اللقب</small><b>'+esc(title)+'</b></div>'
- +'<div class="pp-field"><small>المحطة</small><b>'+esc(station)+'</b></div>'
- +'<div class="pp-field"><small>النجوم</small><b>'+esc(stars)+'</b></div>'
+ +'<div class="pp-page pp-cover"><div class="pp-inner"><div class="pp-frame"></div>'
+ +'<span class="pp-corner" style="top:8px;right:8px"></span><span class="pp-corner" style="top:8px;left:8px"></span><span class="pp-corner" style="bottom:8px;right:8px"></span><span class="pp-corner" style="bottom:8px;left:8px"></span>'
+ +'<div class="pp-kingdom">المملكة العربية السعودية</div>'
+ +'<div class="pp-kingdom-en">KINGDOM OF SAUDI ARABIA</div>'
+ +'<div class="pp-emblem">'+emblemSVG()+'</div>'
+ +'<div class="pp-pass-ar">جواز سفر</div><div class="pp-pass-en">PASSPORT</div>'
+ +'<div class="pp-divider"></div>'
+ +'<div class="pp-edu">نسخة تعليمية · مدينة المهارات الرقمية</div>'
+ +'<div class="pp-cover-foot">رحلة التعلم · مهارات رقمية · أول متوسط<br>إعداد: أ/فهد الشمراني</div></div></div>'
+ +'<div class="pp-page pp-data"><div class="pp-inner">'
+ +'<div class="pp-data-head"><b>جواز مدينة المهارات الرقمية</b><span>DIGITAL SKILLS CITY · EDUCATIONAL</span></div>'
+ +'<div class="pp-main"><div class="pp-photo"><svg width="46" height="40" viewBox="0 0 46 40" fill="none" stroke="#0b5d3b" stroke-width="2.6" aria-hidden="true"><circle cx="23" cy="13" r="8"/><path d="M5 38 C9 27 37 27 41 38"/></svg><span class="pp-initials">'+esc(initials)+'</span><small>صورة حامل الجواز</small></div>'
+ +'<div class="pp-fields">'
+ +'<div class="pp-field wide"><small>الاسم · <i>Name</i></small><b>'+esc(name)+'</b></div>'
+ +'<div class="pp-field"><small>اللقب · <i>Title</i></small><b>'+esc(title)+'</b></div>'
+ +'<div class="pp-field"><small>المحطة · <i>Station</i></small><b>'+esc(station)+'</b></div>'
+ +'<div class="pp-field"><small>النجوم · <i>Stars</i></small><b>'+esc(stars)+'</b></div>'
+ +'<div class="pp-field"><small>تاريخ الإصدار · <i>Date of issue</i></small><b>'+esc(todayAr)+'</b></div>'
+ +'<div class="pp-field"><small>رقم الجواز التعليمي · <i>Passport No.</i></small><b class="mono">'+no+'</b></div>'
+ +'<div class="pp-field"><small>النوع / الدولة · <i>Type / Country</i></small><b class="mono">P · EDU / SAU</b></div>'
+ +'</div><div class="pp-clear"></div></div>'
  +'<div class="pp-stamps">'+stamps+'</div>'
- +'<div class="pp-stamp"><span>'+esc(name)+'</span><span>'+esc(station)+'</span><span>'+esc(today)+'</span><span>أُنجزت ✓</span></div>'
- +'</div></div></div>';
+ +'<div class="pp-stamp"><span class="s-name">'+esc(name)+'</span><span class="s-station">'+esc(station)+'</span><span class="s-date">'+todayNum+'</span><span class="s-done">أُنجزت ✓</span></div>'
+ +'<div class="pp-mrz">'+esc(mrz1)+'<br>'+esc(mrz2)+'<small>شريط قراءة آلية تعليمي — ليس وثيقة رسمية</small></div>'
+ +'</div></div></div></div>';
 }
 function standalone(){
  return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>جواز مدينة المهارات الرقمية</title><style>'
  +document.getElementById("ppStyle").textContent
- +'body{margin:24px;background:#e8f7ff}.pp-wrap{max-width:1000px;margin:auto}</style></head><body>'
+ +'body{margin:24px;background:#e8f7ff}.pp-wrap{max-width:1080px;margin:auto}</style></head><body>'
  +passportHTML()+'<script>window.onload=function(){window.print();}<\/script></body></html>';
 }
 function downloadPassport(){
@@ -1503,7 +1570,6 @@ function hook(id,fn){var b=document.getElementById(id);if(!b)return;
  b.addEventListener("click",function(ev){ev.preventDefault();ev.stopImmediatePropagation();fn();},true);}
 hook("printPassportBtn",printPassport);
 hook("downloadPassportBtn",downloadPassport);
-
 window.__passportHTML=passportHTML;
 })();
 </script>
