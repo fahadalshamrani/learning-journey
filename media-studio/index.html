@@ -538,7 +538,7 @@ button.sl-img:hover{outline:3px dashed var(--blue);outline-offset:3px}
       <button class="nav-btn nb-map" id="navMap">🗺️ الخريطة</button>
       <button class="nav-btn nb-pass" id="navPassport">🛂 الجواز</button>
       <button class="nav-btn nb-tour" id="navTour">🚂 جولة في مدينتي</button>
-      <button class="nav-btn nb-sound" id="navSound" aria-pressed="false">🔇 الصوت</button>
+      
     </nav>
   </header>
 
@@ -1133,7 +1133,7 @@ button.sl-img:hover{outline:3px dashed var(--blue);outline-offset:3px}
 
   var soundOn = false;
   var soundBtn = document.getElementById("navSound");
-  function speakCurrent(){
+  function speakCurrent(){return;
     if (!soundOn || !("speechSynthesis" in window)) return;
     var bubble = screens[current].querySelector(".bubble p, .bubble-main");
     var heading = screens[current].querySelector("h1, h2");
@@ -1143,7 +1143,7 @@ button.sl-img:hover{outline:3px dashed var(--blue);outline-offset:3px}
     u.lang = "ar-SA"; u.rate = 0.95;
     window.speechSynthesis.speak(u);
   }
-  soundBtn.addEventListener("click", function(){
+  if(soundBtn)soundBtn.addEventListener("click", function(){
     soundOn = !soundOn;
     soundBtn.textContent = soundOn ? "🔊 الصوت" : "🔇 الصوت";
     soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
@@ -1643,64 +1643,7 @@ function hook(id,fn){var b=document.getElementById(id);if(!b)return;
 hook("printPassportBtn",printPassport);
 hook("downloadPassportBtn",downloadPassport);
 
-/* ---------- الصوت ---------- */
-var speaking=false,btn=document.getElementById("navSound");if(btn)btn.textContent="🔊 اقرأ لي";
-if(!btn){btn=document.createElement("button");btn.id="navSound";btn.type="button";
- btn.textContent="🔊 اقرأ لي";
- btn.style.cssText="position:fixed;top:14px;left:14px;z-index:9998;background:#fff;border:3px solid #ffd23f;border-radius:999px;padding:8px 18px;font-weight:800;font-family:Tajawal,sans-serif;cursor:pointer";
- document.body.appendChild(btn);}
-function toast(msg){var t=document.getElementById("voiceToast");
- if(!t){t=document.createElement("div");t.id="voiceToast";document.body.appendChild(t);}
- t.textContent=msg;t.style.display="block";setTimeout(function(){t.style.display="none";},3500);}
-function cleanText(s){return String(s||"")
- .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu," ")
- .replace(/[⭐★✓←→⬅➡•·|_~^]/g," ").replace(/\s+/g," ").trim();}
-function visibleText(){
- var secs=document.querySelectorAll("section,.screen"),cur=null,i;
- for(i=0;i<secs.length;i++){var st=getComputedStyle(secs[i]);
-  if(st.display!=="none"&&st.visibility!=="hidden"&&secs[i].offsetParent!==null){cur=secs[i];}}
- var root=cur||document.body,parts=[];
- var h=root.querySelector("h1,h2");if(h)parts.push(h.textContent);
- var b=root.querySelector(".bubble p,.bubble-main,.bubble");if(b)parts.push(b.textContent);
- if(!parts.length)parts.push(root.innerText||"");
- return cleanText(parts.join(". ")).slice(0,600);
-}
-var KNOWN=["majed","tarik","mariam","laila","salma","hoda","amira","naayf"];
-function pickVoice(voices){
- var best=null,bestScore=-1;
- voices.forEach(function(v){
-  var lang=(v.lang||"").toLowerCase().replace("_","-"),name=(v.name||"").toLowerCase(),score=-1;
-  if(lang==="ar-sa")score=100;else if(lang.indexOf("ar")===0)score=60;
-  if(score<0)return;
-  KNOWN.forEach(function(k){if(name.indexOf(k)>-1)score+=30;});
-  if(/google|microsoft|apple/.test(name))score+=5;
-  if(score>bestScore){bestScore=score;best=v;}
- });
- return best;
-}
-function speak(){
- if(!("speechSynthesis" in window)){toast("الصوت غير متاح في هذا المتصفح");return;}
- if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent="🔊 اقرأ لي";return;}
- var voices=speechSynthesis.getVoices();
- function go(vs){
-  var voice=pickVoice(vs);
-  if(!voice){toast("لا يوجد صوت عربي في جهازك، فعّل صوتًا عربيًا من إعدادات الجهاز");return;}
-  speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(visibleText());
-  u.voice=voice;u.lang=voice.lang||"ar-SA";u.rate=0.92;u.pitch=1;
-  u.onend=u.onerror=function(){speaking=false;btn.textContent="🔊 اقرأ لي";};
-  speaking=true;btn.textContent="⏹ إيقاف القراءة";
-  speechSynthesis.speak(u);
- }
- if(voices&&voices.length){go(voices);}
- else{
-  var done=false;
-  speechSynthesis.onvoiceschanged=function(){if(done)return;done=true;go(speechSynthesis.getVoices());};
-  setTimeout(function(){if(done)return;done=true;go(speechSynthesis.getVoices());},900);
- }
-}
-btn.addEventListener("click",function(ev){ev.preventDefault();ev.stopImmediatePropagation();speak();},true);
-window.__passportHTML=passportHTML;window.__pickVoice=pickVoice;window.__cleanText=cleanText;
+window.__passportHTML=passportHTML;
 })();
 </script>
 </body>
