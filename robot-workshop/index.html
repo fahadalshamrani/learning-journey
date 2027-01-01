@@ -728,8 +728,7 @@ footer .foot-line{font-weight:900;color:var(--blue-dark);background:rgba(255,255
         <p style="text-align:center;font-weight:700;color:var(--muted);margin:0">أختام المحطات الثماني مكتملة، ونمو المدينة 100٪.</p>
       </div>
       <div class="pass-actions">
-        <button class="btn btn-mint" id="downloadPassportBtn" type="button">⬇ تحميل الجواز</button>
-        <button class="btn btn-violet" id="printPassportBtn" type="button">🖨️ طباعة الجواز</button>
+        <button class="btn btn-mint" id="downloadPassportBtn" type="button">تحميل الجواز صورة 🖼️</button>
         <button class="btn btn-ghost" id="restartBtn" type="button">↺ بدء رحلة جديدة</button>
       </div>
       <div class="feedback" id="passFeedback" role="status"></div>
@@ -883,8 +882,6 @@ footer .foot-line{font-weight:900;color:var(--blue-dark);background:rgba(255,255
 </script>
 <!--passport-saudi-v3-->
 <style id="ppStyle">
-#printPassportArea{display:none}
-@media print{body>*{display:none!important}#printPassportArea{display:block!important}@page{size:A4 landscape;margin:8mm}}
 .pp-wrap{direction:rtl;font-family:Tajawal,"Segoe UI",Arial,sans-serif;color:#12314d}
 .pp-wrap *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
 .pp-book{position:relative;display:table;table-layout:fixed;width:100%;height:178mm;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.25);background:#fdfaf0}
@@ -1000,29 +997,170 @@ function passportHTML(){
  +'<div class="pp-mrz">'+esc(mrz1)+'<br>'+esc(mrz2)+'<small>شريط قراءة آلية تعليمي — ليس وثيقة رسمية</small></div>'
  +'</div></div></div></div>';
 }
-function standalone(){
- return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>جواز مدينة المهارات الرقمية</title><style>'
- +document.getElementById("ppStyle").textContent
- +'body{margin:24px;background:#e8f7ff}.pp-wrap{max-width:1080px;margin:auto}</style></head><body>'
- +passportHTML()+'<script>window.onload=function(){window.print();}<\/script></body></html>';
+function coverSrc(){
+ var m=passportHTML().match(/src="(data:image\/[^"]+)"/);
+ return m?m[1]:"";
+}
+function rr(ctx,x,y,w,h,r){
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawPassport(canvas,img){
+ var W=2200,H=1392,HALF=1100;
+ canvas.width=W;canvas.height=H;
+ var ctx=canvas.getContext("2d");
+ var name=studentName(),station=stationName();
+ var title=txt("passportTitle")||"مستكشف مدينة";
+ var stars=txt("passportStars")||"⭐ 0 من 3";
+ var now=new Date();
+ var todayAr=now.toLocaleDateString("ar-SA-u-ca-gregory",{year:"numeric",month:"long",day:"numeric"});
+ var todayNum=pad(now.getDate(),2)+"/"+pad(now.getMonth()+1,2)+"/"+now.getFullYear();
+ var no="EDU"+pad(hash(name+"|"+station)%1000000,6);
+ var words=name.split(/\s+/),initials=(words[0]?words[0][0]:"ط")+(words[1]?words[1][0]:"");
+ var mrz1=mrzLine("P<SAU"+latin(name)+"<<DIGITAL<CITY");
+ var mrz2=mrzLine(no+"<"+(hash(name)%10)+"SAU"+String(now.getFullYear()).slice(2)+pad(now.getMonth()+1,2)+pad(now.getDate(),2)+(hash(station)%10)+"<EDU<<<<<<<<<<<<"+(hash(name+station)%10));
+ var F=function(w,s){return w+" "+s+"px Tajawal,'Segoe UI',Arial,sans-serif";};
+ ctx.save();rr(ctx,0,0,W,H,26);ctx.clip();
+ /* صفحة البيانات يسارًا */
+ var g=ctx.createLinearGradient(0,0,HALF,H);
+ g.addColorStop(0,"#fffdf4");g.addColorStop(1,"#f5ecc9");
+ ctx.fillStyle=g;ctx.fillRect(0,0,HALF,H);
+ /* حافة مموجة */
+ ctx.strokeStyle="rgba(11,93,59,.75)";ctx.lineWidth=4;ctx.beginPath();
+ for(var wy=0;wy<=H;wy+=8){var wx=22+Math.sin(wy/26)*9;if(wy===0)ctx.moveTo(wx,wy);else ctx.lineTo(wx,wy);}
+ ctx.stroke();
+ ctx.strokeStyle="rgba(11,93,59,.35)";ctx.lineWidth=2.5;ctx.beginPath();
+ for(var wy2=0;wy2<=H;wy2+=8){var wx2=40+Math.sin(wy2/26+1.2)*9;if(wy2===0)ctx.moveTo(wx2,wy2);else ctx.lineTo(wx2,wy2);}
+ ctx.stroke();
+ var RX=1046,LX=76;
+ /* الترويسة */
+ ctx.direction="rtl";ctx.textAlign="right";ctx.fillStyle="#0b5d3b";ctx.font=F(800,40);
+ ctx.fillText("جواز مدينة المهارات الرقمية",RX,84);
+ ctx.direction="ltr";ctx.textAlign="left";ctx.fillStyle="#7a6414";ctx.font=F(700,21);
+ ctx.fillText("DIGITAL SKILLS CITY · EDUCATIONAL",LX,80);
+ ctx.strokeStyle="#0b5d3b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(LX,108);ctx.lineTo(RX,108);ctx.stroke();
+ ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(LX,116);ctx.lineTo(RX,116);ctx.stroke();
+ /* الصورة الرمزية */
+ var px=836,py=150,pw=210,ph=272;
+ var pg=ctx.createLinearGradient(0,py,0,py+ph);
+ pg.addColorStop(0,"#dff0e4");pg.addColorStop(1,"#bcdcc6");
+ rr(ctx,px,py,pw,ph,16);ctx.fillStyle=pg;ctx.fill();
+ ctx.strokeStyle="#0b5d3b";ctx.lineWidth=4;ctx.stroke();
+ ctx.strokeStyle="#0b5d3b";ctx.lineWidth=5;
+ ctx.beginPath();ctx.arc(px+pw/2,py+72,34,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.arc(px+pw/2,py+196,62,Math.PI*1.15,Math.PI*1.85);ctx.stroke();
+ ctx.direction="rtl";ctx.textAlign="center";ctx.fillStyle="#0b5d3b";ctx.font=F(800,64);
+ ctx.fillText(initials,px+pw/2,py+218);
+ ctx.font=F(700,22);ctx.fillStyle="#41614e";
+ ctx.fillText("صورة حامل الجواز",px+pw/2,py+ph-18);
+ /* الحقول */
+ function field(label,value,xRight,y,w,mono){
+  ctx.direction="rtl";ctx.textAlign="right";ctx.fillStyle="#7a6414";ctx.font=F(700,25);
+  ctx.fillText(label,xRight,y);
+  if(mono){ctx.direction="ltr";ctx.textAlign="right";ctx.font="700 36px 'Courier New',monospace";}
+  else{ctx.direction="rtl";ctx.textAlign="right";ctx.font=F(800,38);}
+  ctx.fillStyle="#12314d";ctx.fillText(value,xRight,y+50);
+  ctx.strokeStyle="#c9a227";ctx.lineWidth=2;ctx.setLineDash([2,7]);
+  ctx.beginPath();ctx.moveTo(xRight-w,y+66);ctx.lineTo(xRight,y+66);ctx.stroke();ctx.setLineDash([]);
+ }
+ field("الاسم · Name",name,796,186,720);
+ field("اللقب · Title",title,796,318,344);
+ field("المحطة · Station",station,428,318,352);
+ field("النجوم · Stars",stars,796,450,344);
+ field("تاريخ الإصدار · Date of issue",todayAr,428,450,352);
+ field("رقم الجواز · Passport No.",no,796,582,344,true);
+ field("النوع/الدولة · Type","P · EDU / SAU",428,582,352,true);
+ /* أختام المحطات */
+ ctx.font=F(700,29);
+ var sx=RX,sy=706;
+ ALL.forEach(function(s){
+  var label=s[1]+" "+s[2]+(station===s[2]?" ✓":"");
+  ctx.direction="rtl";
+  var tw=ctx.measureText(label).width+46;
+  if(sx-tw<LX){sx=RX;sy+=78;}
+  var done=station===s[2];
+  rr(ctx,sx-tw,sy-42,tw,60,30);
+  ctx.fillStyle=done?"#0b5d3b":"rgba(255,255,255,.6)";ctx.fill();
+  ctx.strokeStyle="#0b5d3b";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle=done?"#f2d98c":"#0b5d3b";ctx.textAlign="center";
+  ctx.fillText(label,sx-tw/2,sy);
+  sx-=tw+16;
+ });
+ /* الختم الدائري */
+ ctx.save();ctx.translate(318,1018);ctx.rotate(-12*Math.PI/180);
+ ctx.strokeStyle="rgba(29,111,184,.92)";ctx.lineWidth=8;
+ ctx.beginPath();ctx.arc(0,0,158,0,Math.PI*2);ctx.stroke();
+ ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,138,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle="rgba(29,111,184,.95)";ctx.direction="rtl";ctx.textAlign="center";
+ ctx.font=F(800,38);ctx.fillText(name,0,-38);
+ ctx.font=F(800,34);ctx.fillText(station,0,12);
+ ctx.direction="ltr";ctx.font=F(700,32);ctx.fillText(todayNum,0,58);
+ ctx.strokeStyle="rgba(29,111,184,.6)";ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(-80,76);ctx.lineTo(80,76);ctx.stroke();
+ ctx.direction="rtl";ctx.font=F(800,34);ctx.fillText("أُنجزت ✓",0,118);
+ ctx.restore();
+ /* MRZ */
+ ctx.strokeStyle="#d8c98a";ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(LX,1212);ctx.lineTo(RX,1212);ctx.stroke();
+ ctx.direction="ltr";ctx.textAlign="left";ctx.fillStyle="#222";
+ ctx.font="700 35px 'Courier New',monospace";
+ ctx.fillText(mrz1,LX,1268);ctx.fillText(mrz2,LX,1320);
+ ctx.direction="rtl";ctx.textAlign="right";ctx.fillStyle="#7a6414";ctx.font=F(700,23);
+ ctx.fillText("شريط قراءة آلية تعليمي — ليس وثيقة رسمية",RX,1364);
+ /* الغلاف يمينًا: صورة الجواز كما هي */
+ if(img&&img.width){
+  var scale=Math.max(HALF/img.width,H/img.height);
+  var dw=img.width*scale,dh=img.height*scale;
+  ctx.drawImage(img,HALF+(HALF-dw)/2,(H-dh)/2,dw,dh);
+ }else{
+  ctx.fillStyle="#06452c";ctx.fillRect(HALF,0,HALF,H);
+ }
+ ctx.fillStyle="rgba(3,43,28,.9)";ctx.fillRect(HALF,H-78,HALF,78);
+ ctx.direction="rtl";ctx.textAlign="center";ctx.fillStyle="#f2d98c";ctx.font=F(800,30);
+ ctx.fillText("نسخة تعليمية · مدينة المهارات الرقمية · إعداد: أ/فهد الشمراني",HALF+HALF/2,H-28);
+ /* ظل الطيّ الوسطي */
+ var fg=ctx.createLinearGradient(HALF-44,0,HALF+44,0);
+ fg.addColorStop(0,"rgba(0,0,0,0)");fg.addColorStop(.5,"rgba(0,0,0,.38)");fg.addColorStop(1,"rgba(0,0,0,0)");
+ ctx.fillStyle=fg;ctx.fillRect(HALF-44,0,88,H);
+ ctx.restore();
+ return {name:name,station:station};
 }
 function downloadPassport(){
- var blob=new Blob([standalone()],{type:"text/html;charset=utf-8"});
- var a=document.createElement("a");a.href=URL.createObjectURL(blob);
- a.download="جواز-مدينة-المهارات-الرقمية.html";document.body.appendChild(a);a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
-}
-function printPassport(){
- var area=document.getElementById("printPassportArea");
- if(!area){area=document.createElement("div");area.id="printPassportArea";document.body.appendChild(area);}
- area.innerHTML=passportHTML();
- try{window.print();}catch(e){downloadPassport();}
+ var btn=document.getElementById("downloadPassportBtn");
+ var old=btn?btn.textContent:"";
+ if(btn){btn.disabled=true;btn.textContent="جارٍ تجهيز الصورة…";}
+ function done(){if(btn){btn.disabled=false;btn.textContent=old;}}
+ var img=new Image();
+ img.onload=function(){
+  var fonts=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+  fonts.then(function(){
+   try{
+    var canvas=document.createElement("canvas");
+    var info=drawPassport(canvas,img);
+    var fname="جواز-"+info.name.replace(/\s+/g,"-")+"-"+info.station.replace(/\s+/g,"-")+".png";
+    if(canvas.toBlob){
+     canvas.toBlob(function(blob){
+      if(!blob){done();return;}
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();done();},800);
+     },"image/png");
+    }else{
+     var a2=document.createElement("a");a2.href=canvas.toDataURL("image/png");a2.download=fname;
+     document.body.appendChild(a2);a2.click();a2.remove();done();
+    }
+   }catch(e){done();}
+  });
+ };
+ img.onerror=function(){done();};
+ img.src=coverSrc();
 }
 function hook(id,fn){var b=document.getElementById(id);if(!b)return;
  b.addEventListener("click",function(ev){ev.preventDefault();ev.stopImmediatePropagation();fn();},true);}
-hook("printPassportBtn",printPassport);
 hook("downloadPassportBtn",downloadPassport);
 window.__passportHTML=passportHTML;
+window.__drawPassport=drawPassport;
 })();
 </script>
 </body>
