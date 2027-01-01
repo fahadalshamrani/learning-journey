@@ -1372,7 +1372,7 @@ hook("printPassportBtn",printPassport);
 hook("downloadPassportBtn",downloadPassport);
 
 /* ---------- الصوت ---------- */
-var speaking=false,btn=document.getElementById("navSound");
+var speaking=false,btn=document.getElementById("navSound");if(btn)btn.textContent="🔊 اقرأ لي";
 if(!btn){btn=document.createElement("button");btn.id="navSound";btn.type="button";
  btn.textContent="🔊 اقرأ لي";
  btn.style.cssText="position:fixed;top:14px;left:14px;z-index:9998;background:#fff;border:3px solid #ffd23f;border-radius:999px;padding:8px 18px;font-weight:800;font-family:Tajawal,sans-serif;cursor:pointer";
