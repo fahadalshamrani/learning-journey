@@ -27,7 +27,8 @@ a.card{display:block;text-decoration:none;color:#12314d;background:#fff;border-r
 a.card:hover,a.card:focus{transform:translateY(-4px)}
 .num{display:inline-block;background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:2px 14px;font-size:14px}
 .icon{font-size:46px;display:block;margin:12px 0 4px}
-.card h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-size:25px;font-weight:800}
+.card h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-size:25px;font-weight:800;line-height:1.35}
+.station{color:#b77900;font-weight:800;font-size:15px;margin-top:2px}
 .card p{color:#3d6a88;font-weight:700;line-height:1.65;margin:4px 0 12px}
 .stars{color:#f5b301;font-size:18px;letter-spacing:2px}
 .go{display:inline-block;margin-top:10px;background:#ff5a5f;color:#fff;font-weight:800;border-radius:999px;padding:8px 20px;box-shadow:0 4px 0 #d63b40}
@@ -41,30 +42,34 @@ footer{text-align:center;padding:30px 16px 40px;color:#2b6a92;font-weight:700;li
 <header>
 <span class="badge">مهارات رقمية · أول متوسط · الفصل الدراسي الثاني</span>
 <h1>🏙️ مدينة المهارات الرقمية</h1>
-<p class="sub">رحلة التعلم: ثماني محطات تغطي دروس الفصل الاثني عشر — اضغط أي محطة لتبدأ</p>
+<p class="sub">رحلة التعلم: تسع محطات تغطي دروس الفصل الاثني عشر وقسم الذكاء الاصطناعي — اضغط أي محطة لتبدأ</p>
 <div class="noor"><span class="face">🤖</span><p>أهلًا بك! أنا <b>نُور</b>، مرشدك في المدينة. كل درس محطة: أشرح لك، وأساعدك، وأحتفل معك بختم في جوازك. اختر محطتك وابدأ الرحلة 🚀</p></div>
-<div class="growth">نمو المدينة: 100٪ — المدينة مكتملة بمحطاتها الثماني 🎉<div class="bar"><i></i></div></div>
+<div class="growth">نمو المدينة: 100٪ — المدينة مكتملة بمحطاتها التسع 🎉<div class="bar"><i></i></div></div>
 </header>
 <main>
 <p class="unit">الوحدة الأولى: الاتصال بالإنترنت</p>
 <div class="grid">
-<a class="card" style="--c:#2ea8e0" href="network-gate/"><span class="num">المحطة 1</span><span class="icon">🌐</span><h2>بوابة الشبكة</h2><p>شبكة الإنترنت: كيف تصل رسالتك إلى جهاز في مدينة أخرى خلال ثوانٍ؟</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
-<a class="card" style="--c:#ff8a3d" href="post-office/"><span class="num">المحطة 2</span><span class="icon">✉️</span><h2>مكتب البريد</h2><p>إرسال واستقبال رسائل البريد الإلكتروني وتنظيمه في مجلدات.</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
-<a class="card" style="--c:#2ec4a6" href="safety-shield/"><span class="num">المحطة 3</span><span class="icon">🛡️</span><h2>درع الأمان</h2><p>الاستخدام الآمن للإنترنت: محقق تصيد وكلمات مرور قوية وخصوصية.</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+<a class="card" style="--c:#2ea8e0" href="network-gate/"><span class="num">المحطة 1</span><span class="icon">🌐</span><h2>شبكة الإنترنت</h2><p class="station">محطة بوابة الشبكة 🌐 · كيف تصل رسالتك إلى جهاز في مدينة أخرى خلال ثوانٍ؟</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+<a class="card" style="--c:#ff8a3d" href="post-office/"><span class="num">المحطة 2</span><span class="icon">✉️</span><h2>إرسال واستقبال رسائل البريد الإلكتروني وتنظيمه</h2><p class="station">محطة مكتب البريد ✉️ · درسان في محطة واحدة</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+<a class="card" style="--c:#2ec4a6" href="safety-shield/"><span class="num">المحطة 3</span><span class="icon">🛡️</span><h2>الاستخدام الآمن للإنترنت</h2><p class="station">محطة درع الأمان 🛡️ · محقق تصيد وكلمات مرور قوية وخصوصية</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
 </div>
 <p class="unit">الوحدة الثانية: الدوال المنطقية والمخططات</p>
 <div class="grid">
-<a class="card" style="--c:#7b61c9" href="decision-room/"><span class="num">المحطة 4</span><span class="icon">⚖️</span><h2>غرفة القرار</h2><p>الدوال المنطقية IF: اجعل الحاسب يتخذ القرار الصحيح كل مرة.</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
-<a class="card" style="--c:#ff5a5f" href="charts-observatory/"><span class="num">المحطة 5</span><span class="icon">📊</span><h2>مرصد المخططات</h2><p>تنسيق المخططات: أرقام كثيرة تُفهم من نظرة واحدة.</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+<a class="card" style="--c:#7b61c9" href="decision-room/"><span class="num">المحطة 4</span><span class="icon">⚖️</span><h2>الدوال المنطقية</h2><p class="station">محطة غرفة القرار ⚖️ · اجعل الحاسب يتخذ القرار الصحيح كل مرة</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+<a class="card" style="--c:#ff5a5f" href="charts-observatory/"><span class="num">المحطة 5</span><span class="icon">📊</span><h2>تنسيق المخططات</h2><p class="station">محطة مرصد المخططات 📊 · أرقام كثيرة تُفهم من نظرة واحدة</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
 </div>
 <p class="unit">الوحدة الثالثة: عرض الأفكار من خلال العرض التقديمي</p>
 <div class="grid">
-<a class="card" style="--c:#e04a8a" href="ideas-theatre/"><span class="num">المحطة 6</span><span class="icon">🎭</span><h2>مسرح الأفكار</h2><p>الشرائح والنصوص والصور: شريحة واحدة تحمل فكرة واحدة واضحة.</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
-<a class="card" style="--c:#f5b301" href="media-studio/"><span class="num">المحطة 7</span><span class="icon">🎬</span><h2>استوديو الوسائط</h2><p>تأثيرات الوسائط المتعددة والمخططات البيانية ونصائح لعرض متميز.</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+<a class="card" style="--c:#e04a8a" href="ideas-theatre/"><span class="num">المحطة 6</span><span class="icon">🎭</span><h2>الشرائح والنصوص والصور</h2><p class="station">محطة مسرح الأفكار 🎭 · شريحة واحدة تحمل فكرة واحدة واضحة</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+<a class="card" style="--c:#f5b301" href="media-studio/"><span class="num">المحطة 7</span><span class="icon">🎬</span><h2>تأثيرات الوسائط المتعددة المتقدمة والمخططات البيانية ونصائح لعرض متميز</h2><p class="station">محطة استوديو الوسائط 🎬 · درسان في محطة واحدة</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
 </div>
 <p class="unit">الوحدة الرابعة: برمجة الروبوت الافتراضي</p>
 <div class="grid">
-<a class="card" style="--c:#2b6a92" href="robot-workshop/"><span class="num">المحطة 8</span><span class="icon">🤖</span><h2>ورشة الروبوت</h2><p>الروبوتات الافتراضية والإحداثيات والحركة التلقائية في VEXcode VR.</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+<a class="card" style="--c:#2b6a92" href="robot-workshop/"><span class="num">المحطة 8</span><span class="icon">🤖</span><h2>الروبوتات الافتراضية والإحداثيات في البرمجة والحركة التلقائية</h2><p class="station">محطة ورشة الروبوت 🤖 · ثلاثة دروس في محطة واحدة · VEXcode VR</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
+</div>
+<p class="unit">قسم الذكاء الاصطناعي</p>
+<div class="grid">
+<a class="card" style="--c:#00a6a6" href="ai-lab/"><span class="num">المحطة 9</span><span class="icon">🧠</span><h2>الذكاء الاصطناعي</h2><p class="station">محطة مختبر الذكاء الاصطناعي 🧠 · أمثلته اليومية والتوليدي وأخلاقياته وقوة التوجيهات</p><span class="stars">★★★</span><br><span class="go">ابدأ المحطة 🚀</span></a>
 </div>
 </main>
 <footer>
