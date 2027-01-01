@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>مكتب البريد – إرسال واستقبال رسائل البريد الإلكتروني وتنظيمه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#aee3ff; --sky2:#e6f6ff; --card:#ffffff; --ink:#173a5e; --muted:#4a6b8a;
+  --red:#ff5a5f; --red-dark:#e23e43; --yellow:#ffc93c; --yellow-soft:#fff3d1;
+  --mint:#2fce8f; --mint-soft:#d9f7e8; --violet:#8b7cf6; --violet-soft:#ebe7ff;
+  --blue:#2f80ed; --blue-dark:#1b5fc1; --line:#cfe8f7; --radius:26px;
+  --shadow:0 14px 34px rgba(38,110,180,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Tajawal","Segoe UI",Tahoma,sans-serif; color:var(--ink);
+  background:
+    radial-gradient(420px 200px at 88% -40px, #fff6d8 0, transparent 65%),
+    linear-gradient(180deg, var(--sky) 0, #d8f2ff 340px, var(--sky2) 720px, #f2fbff 100%);
+  text-align:right; line-height:1.75; overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button,input,textarea{font-family:inherit}
+button{min-height:44px; cursor:pointer}
+h1,h2,.btn,.kicker,.city-brand,.station-card .s-name,.promise b,.passport-cover .p-title{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:14px 16px 8px;position:relative;z-index:1}
+
+.cloud{position:absolute;background:#fff;border-radius:99px;opacity:.85;z-index:0;pointer-events:none}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud.c1{width:150px;height:42px;top:86px;inset-inline-start:4%}
+.cloud.c1::before{width:64px;height:64px;top:-32px;inset-inline-start:22px}
+.cloud.c1::after{width:44px;height:44px;top:-20px;inset-inline-end:20px}
+.cloud.c2{width:110px;height:34px;top:210px;inset-inline-end:3%}
+.cloud.c2::before{width:50px;height:50px;top:-26px;inset-inline-start:16px}
+.cloud.c2::after{width:34px;height:34px;top:-16px;inset-inline-end:14px}
+@media(max-width:700px){.cloud.c2{display:none}.cloud.c1{top:150px}}
+
+/* ---------- شريط التنقل العلوي ---------- */
+.topnav{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.94);
+  border:2px solid #fff;border-radius:22px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:16px;
+}
+.city-brand{font-weight:800;font-size:1.12rem;color:var(--blue-dark);line-height:1.35;flex:1 1 220px}
+.city-brand small{display:block;font-family:"Tajawal",sans-serif;font-weight:700;font-size:.8rem;color:var(--muted)}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btn{
+  border:none;border-radius:99px;padding:8px 18px;font-weight:800;font-size:.98rem;color:#fff;
+  box-shadow:0 5px 0 rgba(0,0,0,.14);transition:transform .12s;
+}
+.nav-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.nav-btn.nb-map{background:var(--mint)} .nav-btn.nb-pass{background:var(--violet)}
+.nav-btn.nb-tour{background:var(--yellow);color:#6b4a00} .nav-btn.nb-sound{background:var(--red)}
+
+/* ---------- شريط التقدم ---------- */
+.statusbar{display:flex;align-items:center;gap:12px;margin:4px 2px 12px;flex-wrap:wrap}
+.progress{flex:1 1 180px;height:16px;background:#fff;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;width:11.1%;border-radius:99px;transition:width .45s ease;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,#ffb703 14px 28px)}
+.screen-count{font-weight:900;color:var(--blue-dark);font-size:.95rem;white-space:nowrap;
+  background:#fff;border-radius:99px;padding:3px 14px;box-shadow:0 4px 12px rgba(38,110,180,.12)}
+.stars{font-weight:900;color:#8a5a05;background:var(--yellow-soft);border:2px solid var(--yellow);
+  padding:3px 14px;border-radius:99px;white-space:nowrap;direction:ltr}
+
+/* ---------- بطاقة الشاشة ---------- */
+.screen{
+  display:none;background:var(--card);border:3px solid #fff;border-radius:32px;
+  box-shadow:var(--shadow);padding:28px 26px 26px;animation:fade .35s ease;position:relative;
+}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}.progress>i{transition:none}.tile{animation:none}}
+.kicker{display:inline-block;background:var(--violet-soft);color:#5b4bc4;font-weight:700;font-size:.95rem;
+  padding:3px 18px;border-radius:99px;margin-bottom:10px}
+.kicker.k-red{background:#ffe3e4;color:#c22e33}.kicker.k-yellow{background:var(--yellow-soft);color:#8a5a05}
+.kicker.k-mint{background:var(--mint-soft);color:#0c7a4d}.kicker.k-blue{background:#e1efff;color:var(--blue-dark)}
+h1{font-size:2.15rem;font-weight:800;margin:0 0 6px;line-height:1.35;color:var(--blue-dark)}
+h2{font-size:1.55rem;font-weight:800;margin:0 0 8px;line-height:1.45;color:var(--blue-dark)}
+p{margin:0 0 12px}
+.term{color:var(--muted);font-weight:700;overflow-wrap:break-word}
+.welcome .term{max-width:660px;margin-inline:auto;padding-inline:64px}
+@media(max-width:760px){.welcome .term{padding-inline:44px}}
+.term bdi{color:var(--blue-dark)}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"Courier New",monospace;font-weight:700}
+.big-question{
+  background:linear-gradient(135deg,var(--violet),#6a55e8);color:#fff;border-radius:24px;
+  padding:20px 22px;font-size:1.32rem;font-weight:800;line-height:1.7;margin:16px 0;
+  box-shadow:0 12px 24px rgba(106,85,232,.30);text-align:center;
+}
+.big-question small{display:block;font-size:.88rem;font-weight:700;color:#ddd6ff;margin-bottom:6px}
+
+/* ---------- شاشة الترحيب ---------- */
+.welcome{text-align:center;padding-top:34px;overflow:visible}
+.tile{
+  position:absolute;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;
+  font-family:Consolas,monospace;font-weight:900;font-size:1.15rem;color:#fff;z-index:2;direction:ltr;
+  box-shadow:0 10px 20px rgba(38,110,180,.22);animation:floaty 4.5s ease-in-out infinite;
+}
+.tile.t1{background:var(--red);top:26px;inset-inline-start:-18px;--r:-8deg}
+.tile.t2{background:var(--yellow);color:#6b4a00;top:130px;inset-inline-start:-26px;--r:7deg;animation-delay:.6s}
+.tile.t3{background:var(--mint);top:26px;inset-inline-end:-18px;--r:8deg;animation-delay:1.1s}
+.tile.t4{background:var(--violet);top:130px;inset-inline-end:-26px;--r:-7deg;animation-delay:.3s}
+.tile.t5{background:var(--blue);bottom:120px;inset-inline-start:-22px;--r:6deg;animation-delay:1.5s}
+.tile.t6{background:#ff9f43;bottom:120px;inset-inline-end:-22px;--r:-6deg;animation-delay:.9s}
+@media(max-width:760px){.tile{width:44px;height:44px;font-size:.9rem;border-radius:14px}
+  .tile.t1,.tile.t3{top:196px}.tile.t2,.tile.t4{top:262px}.tile.t5,.tile.t6{display:none}
+  .tile.t1,.tile.t2{inset-inline-start:2px}.tile.t3,.tile.t4{inset-inline-end:2px}}
+.guide-hero{display:flex;flex-direction:column;align-items:center;gap:6px}
+.robot-big{width:150px;height:auto;filter:drop-shadow(0 12px 18px rgba(38,110,180,.25))}
+.welcome .bubble-main{
+  background:var(--yellow-soft);border:2.5px solid var(--yellow);border-radius:24px;
+  padding:14px 22px;max-width:560px;font-size:1.08rem;font-weight:600;position:relative;
+}
+.welcome .bubble-main .who{font-weight:900;color:#8a5a05}
+.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 6px;text-align:center}
+.promise{border-radius:24px;padding:18px 12px 14px;color:#fff;box-shadow:0 10px 20px rgba(38,110,180,.18)}
+.promise .p-ico{font-size:2rem;line-height:1.2}
+.promise b{display:block;font-size:1.22rem;font-weight:800}
+.promise span{font-size:.92rem;font-weight:600;opacity:.95}
+.promise.pr-red{background:linear-gradient(160deg,#ff7a7e,var(--red))}
+.promise.pr-yellow{background:linear-gradient(160deg,#ffd35c,#ffb703);color:#5c3d02}
+.promise.pr-mint{background:linear-gradient(160deg,#4fe0a8,var(--mint))}
+@media(max-width:560px){.promises{grid-template-columns:1fr;gap:10px}.promise{padding:12px}
+  .robot-big{width:118px}h1{font-size:1.7rem}}
+.welcome .name-box{max-width:440px;margin:18px auto 4px;text-align:right}
+.btn-start{
+  display:block;margin:18px auto 8px;border:none;border-radius:99px;padding:16px 64px;
+  background:linear-gradient(180deg,#ff7a7e,var(--red));color:#fff;font-size:1.45rem;font-weight:800;
+  box-shadow:0 8px 0 var(--red-dark),0 18px 30px rgba(255,90,95,.35);transition:transform .12s,box-shadow .12s;
+}
+.btn-start:active{transform:translateY(5px);box-shadow:0 3px 0 var(--red-dark)}
+.tour-link{background:none;border:none;color:var(--blue-dark);font-weight:900;font-size:1.05rem;
+  text-decoration:underline;text-underline-offset:5px;padding:8px 14px}
+
+/* ---------- المرشد نور ---------- */
+.guide{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
+.guide .avatar{
+  flex:0 0 66px;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff,#d8f2ff);border:3px solid var(--yellow);
+  box-shadow:0 6px 16px rgba(255,201,60,.45);overflow:hidden;
+}
+.guide .avatar svg{width:52px;height:auto;margin-top:8px}
+.guide .bubble{
+  background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:22px;border-top-right-radius:6px;
+  padding:12px 18px;flex:1;font-weight:600;
+}
+.guide .bubble .who{font-weight:900;color:#8a5a05;font-size:.92rem}
+.guide .bubble p{margin:0}
+
+label.field{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],textarea{
+  width:100%;border:2.5px solid var(--line);border-radius:18px;padding:13px 16px;font-size:1.05rem;
+  background:#f7fcff;color:var(--ink);text-align:right;
+}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{min-height:96px;resize:vertical}
+
+/* الخيارات والتغذية الراجعة */
+.options{display:grid;gap:11px;margin:14px 0}
+.opt{
+  text-align:right;background:#f7fcff;border:2.5px solid var(--line);border-radius:20px;
+  padding:13px 18px;font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.7;
+  transition:border-color .15s,background .15s,transform .12s;
+}
+.opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+.opt.correct{background:var(--mint-soft);border-color:var(--mint)}
+.opt.wrong{background:#ffe9ea;border-color:#ff9a9e}
+.feedback{display:none;border-radius:20px;padding:14px 18px;margin:12px 0;font-weight:600}
+.feedback.show{display:block;animation:fade .3s ease}
+.feedback.good{background:var(--mint-soft);border:2px solid var(--mint)}
+.feedback.bad{background:#ffe9ea;border:2px solid #ffb3b6}
+.feedback b{font-weight:900}
+.rule-found{
+  display:none;background:var(--yellow-soft);border:3px dashed var(--yellow);border-radius:20px;
+  padding:14px 18px;font-weight:800;margin:12px 0;text-align:center;font-size:1.1rem;
+}
+.rule-found.show{display:block;animation:fade .3s ease}
+.note{background:#eaf7ff;border-right:6px solid var(--blue);border-radius:16px;padding:12px 16px;margin:14px 0;font-weight:600}
+.note.warn{border-right-color:var(--yellow);background:var(--yellow-soft)}
+.hint-tap{color:var(--muted);font-weight:800;text-align:center}
+.mini-q{border:2.5px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;background:#fbfdff}
+.mini-q .q{font-weight:800;margin:0 0 4px}
+
+/* بطاقة المثال التفاعلي وخطواته */
+.example-card{
+  background:linear-gradient(160deg,#fff8e6,#fff);border:3px solid var(--yellow);border-radius:28px;
+  padding:20px 18px 16px;margin:14px 0;box-shadow:0 12px 26px rgba(255,183,3,.20);
+}
+.example-tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:99px;
+  padding:3px 20px;font-size:1rem;margin-bottom:8px;box-shadow:0 5px 0 var(--red-dark)}
+.step-dots{display:flex;gap:9px;justify-content:center;margin:14px 0 6px}
+.step-dots i{width:16px;height:16px;border-radius:50%;background:#dbeffb;border:2px solid #fff;transition:background .2s}
+.step-dots i.on{background:var(--red);box-shadow:0 0 0 5px rgba(255,90,95,.22)}
+.step-dots i.done{background:var(--mint)}
+.step-view{padding:10px 6px 4px;min-height:196px}
+.step-view .step-title{font-size:1.32rem;font-weight:900;color:var(--blue-dark);margin-bottom:8px;text-align:center}
+.step-view .step-text{font-weight:600;text-align:center;max-width:620px;margin:10px auto 0}
+.step-nav{display:flex;gap:11px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.to-challenges{display:block;margin:14px auto 2px;background:none;border:none;color:var(--blue-dark);
+  font-weight:900;font-size:1.02rem;text-decoration:underline;text-underline-offset:5px;padding:8px 14px}
+
+/* الأزرار */
+.btn{
+  border:none;border-radius:99px;padding:13px 30px;font-size:1.12rem;font-weight:700;
+  background:var(--blue);color:#fff;box-shadow:0 6px 0 var(--blue-dark),0 14px 24px rgba(47,128,237,.28);
+  transition:transform .12s,box-shadow .12s;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--blue-dark)}
+.btn.red{background:var(--red);box-shadow:0 6px 0 var(--red-dark),0 14px 24px rgba(255,90,95,.30)}
+.btn.red:active{box-shadow:0 2px 0 var(--red-dark)}
+.btn.amber{background:var(--yellow);color:#5c3d02;box-shadow:0 6px 0 #dd9a00,0 14px 24px rgba(255,201,60,.35)}
+.btn.amber:active{box-shadow:0 2px 0 #dd9a00}
+.btn.mint{background:var(--mint);box-shadow:0 6px 0 #1da873,0 14px 24px rgba(47,206,143,.30)}
+.btn.mint:active{box-shadow:0 2px 0 #1da873}
+.btn.violet{background:var(--violet);box-shadow:0 6px 0 #6a55e8,0 14px 24px rgba(139,124,246,.32)}
+.btn.violet:active{box-shadow:0 2px 0 #6a55e8}
+.btn.ghost{background:#fff;color:var(--blue-dark);border:2.5px solid var(--line);
+  box-shadow:0 6px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 2px 0 var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* التحديات */
+.challenge{border:3px solid var(--line);border-radius:26px;padding:18px;margin:16px 0;background:#fbfdff}
+.challenge.c1{border-color:#ffd35c;background:#fffdf4}
+.challenge.c2{border-color:#b7aef9;background:#fbfaff}
+.challenge.c3{border-color:#8fe8c3;background:#f6fffb}
+.challenge .ch-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.challenge .ch-title{font-weight:900;font-size:1.14rem;color:var(--blue-dark)}
+.challenge .ch-star{font-size:1.5rem;opacity:.25}
+.challenge.won{border-color:var(--yellow);background:var(--yellow-soft)}
+.challenge.won .ch-star{opacity:1}
+.challenge .q{font-weight:700;margin:8px 0 4px}
+.challenge .options{margin-bottom:4px}
+
+/* ---------- خريطة المدينة ---------- */
+.map-overlay{
+  display:none;position:fixed;inset:0;z-index:50;overflow-y:auto;padding:18px 14px 40px;
+  background:linear-gradient(180deg,var(--sky) 0,#d8f2ff 380px,var(--sky2) 100%);
+}
+.map-overlay.open{display:block;animation:fade .3s ease}
+.map-inner{max-width:920px;margin:0 auto}
+.map-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.map-head h2{flex:1 1 240px;font-size:1.8rem;margin:0}
+.growth{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:16px 20px;margin:12px 0 18px}
+.growth .g-row{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--blue-dark)}
+.growth .g-bar{height:20px;background:#e1f2fd;border-radius:99px;overflow:hidden;margin-top:8px}
+.growth .g-bar>i{display:block;height:100%;border-radius:99px;transition:width .5s ease;
+  background:linear-gradient(90deg,var(--mint),var(--yellow),var(--red))}
+.station-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:8px 0 20px}
+.station-card{
+  border-radius:28px;padding:16px 12px 14px;text-align:center;color:#fff;position:relative;
+  box-shadow:0 12px 24px rgba(38,110,180,.20);
+}
+.station-card .s-stars{font-size:1.05rem;letter-spacing:3px;min-height:1.5em}
+.station-card .s-stars .off{opacity:.35}
+.station-card .s-ico{font-size:2.5rem;line-height:1.25}
+.station-card .s-num{
+  position:absolute;top:12px;inset-inline-start:12px;width:32px;height:32px;border-radius:50%;
+  background:#fff;color:var(--ink);font-weight:900;display:grid;place-items:center;font-size:1rem;
+}
+.station-card .s-name{font-size:1.18rem;font-weight:700;line-height:1.4}
+.station-card .s-state{font-weight:800;font-size:.9rem;opacity:.95}
+.station-card.sc-red{background:linear-gradient(165deg,#ff7a7e,var(--red))}
+.station-card.sc-yellow{background:linear-gradient(165deg,#ffd35c,#ffb703);color:#5c3d02}
+.station-card.sc-mint{background:linear-gradient(165deg,#4fe0a8,#1fb87e)}
+.station-card.sc-violet{background:linear-gradient(165deg,#a99bf8,#7a68ee)}
+.station-card.sc-blue{background:linear-gradient(165deg,#5aa2f5,var(--blue))}
+.station-card.sc-orange{background:linear-gradient(165deg,#ffb35c,#ff8c1a)}
+.station-card.sc-pink{background:linear-gradient(165deg,#ff9ecb,#f25ba7)}
+.station-card.here{outline:4px solid #fff;box-shadow:0 0 0 7px var(--yellow),0 16px 30px rgba(38,110,180,.28);transform:scale(1.03)}
+.station-card.locked{filter:saturate(.55);opacity:.88}
+.path-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px}
+.path-card h3{margin:0 0 10px;font-size:1.3rem;color:var(--blue-dark);font-family:"Baloo Bhaijaan 2",sans-serif}
+.path-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.path-list li{display:flex;gap:12px;align-items:flex-start;background:#f4fbff;border-radius:18px;padding:10px 14px;font-weight:600}
+.path-list .p-num{flex:0 0 34px;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:900;
+  display:grid;place-items:center;margin-top:2px}
+.path-list b{color:var(--blue-dark)}
+.city-svg{display:block;width:100%;height:auto;margin-top:6px}
+
+/* ---------- الجواز ---------- */
+.passport-cover{
+  background:linear-gradient(155deg,#3d8bf5,var(--blue-dark));color:#fff;border-radius:30px;
+  padding:36px 24px 30px;margin:18px 0;text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 18px 36px rgba(27,95,193,.38);border:4px solid #fff;
+}
+.passport-cover::before{content:"";position:absolute;inset:14px;border:2.5px dashed rgba(255,255,255,.55);border-radius:22px;pointer-events:none}
+.passport-cover .p-emblem{font-size:3.6rem;line-height:1.2}
+.passport-cover .p-title{font-size:1.9rem;font-weight:800;line-height:1.4}
+.passport-cover .p-sub{font-weight:700;color:#cfe6ff}
+.passport-actions{display:flex;gap:11px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.passport-open{display:none;background:#fffdf6;border:3px solid var(--yellow);border-radius:30px;
+  padding:24px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.passport-open.show{display:block;animation:fade .35s ease}
+.passport-open .pp-head{text-align:center;font-weight:900;color:var(--blue-dark);font-size:1.25rem;margin-bottom:6px}
+.stamp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px;margin:16px 0}
+.stamp-circle{
+  aspect-ratio:1;border-radius:50%;border:3px dashed #b9d9ee;display:grid;place-items:center;
+  text-align:center;padding:10px;color:var(--muted);font-weight:800;font-size:.88rem;line-height:1.45;background:#f7fcff;
+}
+.stamp-circle .st-ico{font-size:1.7rem;display:block}
+.stamp-circle.filled{border:3.5px solid var(--red);color:var(--red-dark);background:#fff2f2;transform:rotate(-4deg)}
+.pp-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.pp-field{background:#eaf7ff;border-radius:18px;padding:10px 16px}
+.pp-field small{display:block;color:var(--muted);font-weight:800;font-size:.84rem}
+.pp-field b{font-size:1.16rem;color:var(--blue-dark)}
+.model-answer{display:none;background:var(--mint-soft);border:2px solid var(--mint);border-radius:20px;
+  padding:14px 18px;margin:12px 0;font-weight:600}
+.model-answer.show{display:block;animation:fade .3s ease}
+.next-station{background:var(--violet-soft);border:2.5px solid #c9c0fb;border-radius:20px;
+  padding:14px 18px;font-weight:700;margin:14px 0}
+.restart-box{background:#fff2f2;border:2.5px dashed #ffb3b6;border-radius:22px;padding:16px 18px;margin:16px 0;text-align:center}
+.restart-box p{font-weight:700;color:#a02c30;margin-bottom:10px}
+
+.screen-nav{display:flex;gap:12px;justify-content:space-between;margin:20px 0 6px}
+.screen-nav .btn{flex:1 1 0;max-width:300px}
+footer{text-align:center;color:var(--muted);font-weight:800;padding:16px 10px 26px;font-size:.98rem}
+@media(max-width:560px){
+  .screen{padding:22px 16px;border-radius:26px}
+  .big-question{font-size:1.14rem}
+  .guide .avatar{flex-basis:56px;width:56px;height:56px}
+  .guide .avatar svg{width:44px}
+  .city-brand{flex-basis:100%}
+  .passport-cover .p-title{font-size:1.5rem}
+}
+@media print{
+  .topnav,.statusbar,.screen-nav,.passport-actions,.restart-box,footer{display:none}
+  body{background:#fff}
+}
+
+/* ---------- مكتب البريد: صندوق الوارد والفرز ---------- */
+.inbox-scene{background:linear-gradient(160deg,#fff6fb,#fff);border:3px solid #ffd3e6;border-radius:26px;
+  padding:18px;margin:14px 0;box-shadow:0 12px 26px rgba(242,91,167,.14)}
+.inbox-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.inbox-head .count-badge{background:var(--red);color:#fff;font-weight:900;border-radius:99px;
+  padding:2px 18px;font-size:1.05rem;box-shadow:0 5px 0 var(--red-dark)}
+.inbox-head b{color:var(--blue-dark);font-size:1.15rem}
+.mail-pile{display:flex;flex-wrap:wrap;gap:7px;font-size:1.35rem;line-height:1.3;direction:ltr;text-align:left}
+.mail-pile .dim{opacity:.35}
+.sort-meter{background:#fff;border:2.5px solid var(--line);border-radius:22px;padding:14px 18px;margin:12px 0}
+.sort-meter .g-row{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--blue-dark)}
+.sort-meter .g-bar{height:20px;background:#e1f2fd;border-radius:99px;overflow:hidden;margin-top:8px}
+.sort-meter .g-bar>i{display:block;height:100%;border-radius:99px;transition:width .55s ease;width:0;
+  background:linear-gradient(90deg,var(--red),var(--yellow),var(--mint))}
+.msg-list{display:grid;gap:11px;margin:14px 0}
+.msg-card{
+  display:flex;gap:12px;align-items:flex-start;text-align:right;width:100%;
+  background:#f7fcff;border:2.5px solid var(--line);border-radius:20px;padding:12px 16px;
+  font-size:1rem;color:var(--ink);line-height:1.65;transition:border-color .15s,background .15s,transform .12s,opacity .3s;
+}
+.msg-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.msg-card .m-ico{font-size:1.7rem;line-height:1.3;flex:0 0 auto}
+.msg-card .m-from{font-weight:900;color:var(--blue-dark)}
+.msg-card .m-subj{font-weight:700}
+.msg-card .m-snip{color:var(--muted);font-weight:600;font-size:.94rem}
+.msg-card.sel{border-color:var(--violet);background:var(--violet-soft);box-shadow:0 0 0 3px #d9d2ff}
+.msg-card.sorted{opacity:.45;cursor:default;transform:none}
+.msg-card.sorted:hover{border-color:var(--line)}
+.msg-card .m-done{margin-inline-start:auto;font-weight:900;color:#0c7a4d;white-space:nowrap}
+.folder-row{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:14px 0}
+@media(max-width:640px){.folder-row{grid-template-columns:1fr 1fr}}
+.folder{
+  border:none;border-radius:22px;padding:14px 10px 12px;color:#fff;text-align:center;
+  font-weight:900;font-size:1.05rem;line-height:1.5;box-shadow:0 6px 0 rgba(0,0,0,.16);
+  transition:transform .12s,box-shadow .12s;min-height:96px;
+}
+.folder:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+.folder .f-ico{font-size:1.9rem;display:block;line-height:1.25}
+.folder .f-count{display:block;font-size:.86rem;font-weight:800;opacity:.95}
+.folder.f-important{background:linear-gradient(165deg,#ff7a7e,var(--red))}
+.folder.f-friends{background:linear-gradient(165deg,#4fe0a8,#1fb87e)}
+.folder.f-ads{background:linear-gradient(165deg,#ffd35c,#ffb703);color:#5c3d02}
+.folder.f-spam{background:linear-gradient(165deg,#a99bf8,#7a68ee)}
+.folder .f-mails{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.folder .f-mails span{background:rgba(255,255,255,.92);color:var(--ink);border-radius:99px;
+  padding:1px 10px;font-size:.8rem;font-weight:800}
+.folder.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){.folder.shake{animation:none}}
+
+/* ---------- رسالة مرسومة بأجزاء قابلة للنقر ---------- */
+.mail-window{background:#fff;border:3px solid var(--line);border-radius:26px;overflow:hidden;
+  margin:14px 0;box-shadow:0 12px 26px rgba(38,110,180,.14)}
+.mail-bar{background:linear-gradient(90deg,var(--blue),#5aa2f5);color:#fff;font-weight:900;
+  padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mail-bar .dots{letter-spacing:4px;direction:ltr}
+.mail-row{
+  display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:#fff;border:none;
+  border-bottom:2px solid #eaf4fc;padding:11px 18px;font-size:1.02rem;color:var(--ink);line-height:1.65;
+  transition:background .15s;min-height:48px;
+}
+button.mail-row:hover{background:#f2f9ff}
+.mail-row .r-label{flex:0 0 86px;font-weight:900;color:var(--muted)}
+.mail-row .r-val{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.mail-row.sel{background:var(--yellow-soft);box-shadow:inset 0 0 0 2.5px var(--yellow)}
+.mail-row.hl{background:var(--yellow-soft);box-shadow:inset 0 0 0 3px var(--yellow)}
+.mail-body{padding:14px 18px;font-weight:600;line-height:1.85}
+.mail-body.hl{background:var(--yellow-soft);box-shadow:inset 0 0 0 3px var(--yellow)}
+.attach-chip{display:inline-flex;gap:8px;align-items:center;background:#eaf7ff;border:2px solid #a9d4f5;
+  border-radius:99px;padding:5px 16px;font-weight:900;color:var(--blue-dark)}
+.spam-banner{
+  display:flex;gap:10px;align-items:center;width:100%;text-align:right;border:none;
+  background:#ffe9ea;border-top:2.5px dashed #ffb3b6;padding:12px 18px;font-size:1rem;
+  font-weight:800;color:#a02c30;line-height:1.65;min-height:48px;
+}
+.spam-banner:hover{background:#ffdfe1}
+.spam-banner.sel{box-shadow:inset 0 0 0 3px var(--red)}
+.part-btns{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.part-btn{border:none;border-radius:99px;padding:9px 20px;font-weight:900;font-size:.98rem;color:#fff;
+  box-shadow:0 4px 0 rgba(0,0,0,.16)}
+.part-btn.pb-blue{background:var(--blue)} .part-btn.pb-red{background:var(--red)}
+.part-btn.pb-amber{background:#dd9a00} .part-btn.pb-mint{background:#1da873}
+.part-btn.pb-violet{background:var(--violet)} .part-btn.pb-pink{background:#f25ba7}
+.part-explain{display:none;border-radius:20px;padding:14px 18px;margin:12px 0;font-weight:600;
+  border:2px solid var(--line);background:#f7fcff}
+.part-explain.show{display:block;animation:fade .3s ease}
+.part-explain .tag{display:inline-block;font-weight:900;padding:1px 14px;border-radius:99px;margin-bottom:6px;
+  font-size:.95rem;background:#e1efff;color:var(--blue-dark)}
+.send-row{display:flex;gap:11px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:#f7fcff}
+.sent-ok{display:none;background:var(--mint-soft);border:2px solid var(--mint);border-radius:18px;
+  padding:10px 16px;font-weight:900;color:#0c7a4d;margin:12px 18px 16px;text-align:center}
+.sent-ok.show{display:block;animation:fade .3s ease}
+</style>
+</head>
+<body>
+<div class="cloud c1" aria-hidden="true"></div>
+<div class="cloud c2" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <div class="city-brand">🏙️ مدينة المهارات الرقمية
+      <small>رحلة تعليمية تفاعلية · مهارات رقمية · أول متوسط · الفصل الدراسي الثاني</small>
+    </div>
+    <nav class="nav-links" aria-label="أقسام المدينة">
+      <button class="nav-btn nb-map" id="navMap">🗺️ الخريطة</button>
+      <button class="nav-btn nb-pass" id="navPassport">🛂 الجواز</button>
+      <button class="nav-btn nb-tour" id="navTour">🚂 جولة في مدينتي</button>
+      <button class="nav-btn nb-sound" id="navSound" aria-pressed="false">🔇 الصوت</button>
+    </nav>
+  </header>
+
+  <div class="statusbar">
+    <span class="screen-count" id="screenCount">الشاشة 1 من 9</span>
+    <div class="progress" role="progressbar" aria-label="تقدم الدرس"><i id="progressFill"></i></div>
+    <span class="stars" aria-label="النجوم المكتسبة">⭐ <span id="starsCount">0</span> / 3</span>
+  </div>
+
+  <!-- 0) الترحيب -->
+  <section class="screen welcome active" data-screen>
+    <span class="tile t1" aria-hidden="true">✉️</span>
+    <span class="tile t2" aria-hidden="true">@</span>
+    <span class="tile t3" aria-hidden="true">📎</span>
+    <span class="tile t4" aria-hidden="true">📥</span>
+    <span class="tile t5" aria-hidden="true">🗂️</span>
+    <span class="tile t6" aria-hidden="true">📮</span>
+
+    <span class="kicker k-red">المحطة الثانية · مكتب البريد ✉️</span>
+    <h1>أهلًا بك في مكتب البريد!</h1>
+    <p class="term">درسنا اليوم: <b>إرسال واستقبال رسائل البريد الإلكتروني وتنظيمه</b> · <bdi>Email</bdi><br>الوحدة الأولى: الاتصال بالإنترنت · الدرسان الثاني والثالث</p>
+
+    <div class="guide-hero">
+      <svg class="robot-big" viewBox="0 0 160 170" role="img" aria-label="المرشد نُور، روبوت المدينة">
+        <line x1="80" y1="8" x2="80" y2="30" stroke="#8b7cf6" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="80" cy="10" r="9" fill="#ffc93c" stroke="#fff" stroke-width="3"/>
+        <rect x="18" y="52" width="16" height="34" rx="8" fill="#ff5a5f"/>
+        <rect x="126" y="52" width="16" height="34" rx="8" fill="#ff5a5f"/>
+        <rect x="30" y="30" width="100" height="84" rx="30" fill="#ffffff" stroke="#cfe8f7" stroke-width="4"/>
+        <rect x="42" y="46" width="76" height="52" rx="22" fill="#173a5e"/>
+        <circle cx="64" cy="68" r="8" fill="#5eeab0"/>
+        <circle cx="96" cy="68" r="8" fill="#5eeab0"/>
+        <path d="M64 86 Q80 98 96 86" stroke="#ffc93c" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="48" cy="104" r="6" fill="#ffb3b6"/>
+        <circle cx="112" cy="104" r="6" fill="#ffb3b6"/>
+        <rect x="52" y="120" width="56" height="38" rx="16" fill="#2f80ed"/>
+        <path d="M80 128 l4.5 9 10 1.4 -7.2 7 1.7 9.9 -9 -4.7 -9 4.7 1.7 -9.9 -7.2 -7 10 -1.4z" fill="#ffc93c"/>
+        <path d="M52 130 Q30 138 26 156" stroke="#2f80ed" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M108 130 Q132 122 138 104" stroke="#2f80ed" stroke-width="11" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="bubble-main">
+        <span class="who">أنا نُور، مرشدك في المدينة 🤖</span><br>
+        في بوابة الشبكة عرفتَ كيف <b>تتصل</b> الأجهزة، وهنا في مكتب البريد ستتعلّم كيف <b>تُرسل</b> رسالة رسمية تصل لصاحبها، وكيف تجد أي رسالة قديمة في ثوانٍ! ✉️
+      </div>
+    </div>
+
+    <div class="promises">
+      <div class="promise pr-red"><div class="p-ico">💡</div><b>أشرح لك</b><span>الفكرة خطوة خطوة بأمثلة واضحة</span></div>
+      <div class="promise pr-yellow"><div class="p-ico">🤝</div><b>أساعدك</b><span>تلميحات عند كل خطوة صعبة</span></div>
+      <div class="promise pr-mint"><div class="p-ico">🎉</div><b>أحتفل معك</b><span>نجوم وختم في جوازك عند الإنجاز</span></div>
+    </div>
+
+    <div class="big-question">
+      <small>سؤالنا المركزي في هذا الدرس</small>
+      كيف أرسل رسالة رسمية تصل لصاحبها، وأجدها بعد شهر في ثوانٍ؟
+    </div>
+
+    <div class="name-box">
+      <label class="field" for="studentName">اكتب اسمك ليظهر في جوازك:</label>
+      <input type="text" id="studentName" placeholder="مثال: محمد" autocomplete="off">
+    </div>
+
+    <button class="btn-start" id="startBtn">ابدأ رحلتك 🚀</button>
+    <button class="tour-link" id="tourLink">🚂 جولة في مدينتي</button>
+    <p style="color:var(--muted);font-weight:700;margin-top:6px">في نهاية الدرس ستفرز صندوق وارد مزدحمًا بنفسك، وتختم جوازك بختم «مكتب البريد» وتصبح ساعي بريد رقميًا.</p>
+  </section>
+
+  <!-- 1) الخطّاف -->
+  <section class="screen" data-screen>
+    <div class="guide-slot" data-say="فتحتَ بريدك بعد إجازة طويلة… فوجدتَ هذا المنظر! ماذا ستفعل؟ أجبني بصراحة قبل أن أكشف لك السر."></div>
+    <span class="kicker k-red">الخطّاف · صندوق وارد مزدحم</span>
+    <h2>200 رسالة غير مقروءة! 📥</h2>
+    <p>فتحتَ بريدك الإلكتروني فوجدتَ <b>200 رسالة</b> متراكمة: واجبات من معلمك، وإعلانات متاجر، ورسائل أصدقاء، وتنبيهات منصة، وعروض غريبة لا تعرف مرسليها… وبينها شهادة تقدير تنتظرك!</p>
+
+    <div class="inbox-scene">
+      <div class="inbox-head">
+        <b>📥 صندوق الوارد</b>
+        <span class="count-badge">200 رسالة غير مقروءة</span>
+      </div>
+      <div class="mail-pile" aria-hidden="true">
+        <span>✉️</span><span>📩</span><span class="dim">✉️</span><span>📧</span><span>✉️</span><span class="dim">📩</span><span>✉️</span><span>📧</span><span class="dim">✉️</span><span>📩</span><span>✉️</span><span>📧</span><span class="dim">📩</span><span>✉️</span><span>📩</span><span class="dim">✉️</span><span>📧</span><span>✉️</span><span>📩</span><span class="dim">✉️</span><span>📧</span><span>✉️</span><span class="dim">📩</span><span>✉️</span><span>📧</span><span>📩</span><span class="dim">✉️</span><span>✉️</span><span>📧</span><span>📩</span>
+      </div>
+      <p style="margin:12px 0 0;font-weight:700">ومعلمك ينتظر واجبك بالبريد اليوم… فكيف تصل رسالتك إليه، وكيف تجد شهادة التقدير وسط هذا الزحام؟</p>
+    </div>
+
+    <p>سؤال سريع: <b>ما أول خطوة ذكية لتنظيم هذا الصندوق؟</b></p>
+    <div class="options" id="hookOptions">
+      <button class="opt" data-hook="delete">أحذف كل شيء دفعة واحدة وأبدأ من الصفر، فالزحام انتهى!</button>
+      <button class="opt" data-hook="sort">أفرز الرسائل في مجلدات حسب نوعها، وأحتفظ بالمهم منها</button>
+    </div>
+    <div class="feedback" id="hookFeedback" role="status"></div>
+
+    <div class="guide-slot" data-say="الحذف الكامل يضيّع الواجبات والشهادات مع الإعلانات! الفرز هو الحل… جرّبه بنفسك الآن في الشاشة التالية."></div>
+  </section>
+
+  <!-- 2) الاستكشاف: فرز البريد -->
+  <section class="screen" data-screen>
+    <div class="guide-slot" data-say="هذه ست رسائل من صندوقك المزدحم. انقر الرسالة أولًا، ثم انقر المجلد المناسب لها، وراقب مؤشر تنظيم الصندوق!"></div>
+    <span class="kicker k-mint">استكشاف · فرز البريد</span>
+    <h2>فرز البريد بنفسك 🗂️</h2>
+    <p><b>انقر رسالة</b> لتحديدها، ثم <b>انقر مجلدها الصحيح</b> فتنتقل إليه فعلًا. رتّب الرسائل الست كلها حتى يصل مؤشر التنظيم إلى <b>100٪</b>:</p>
+
+    <div class="sort-meter">
+      <div class="g-row"><span>🗂️ مؤشر تنظيم الصندوق</span><span id="sortPct">0٪</span></div>
+      <div class="g-bar"><i id="sortFill"></i></div>
+    </div>
+
+    <div class="msg-list" id="msgList"></div>
+
+    <p class="hint-tap" id="sortHint">👆 انقر رسالة أولًا، ثم انقر مجلدها</p>
+    <div class="folder-row" id="folderRow"></div>
+    <div class="feedback" id="sortFeedback" role="status"></div>
+
+    <div class="rule-found" id="exploreRule">
+      🎉 اكتشفتَ القاعدة بنفسك: البريد المنظّم لا يُحذف، بل يُفرز في <b>مجلدات</b> حسب نوعه: المهم يُحفظ، ورسائل الأصدقاء في مكانها، والإعلانات بعيدًا عن طريقك، والمشبوه في <b>الرسائل غير المرغوبة</b>؛ فتجد أي رسالة بعد شهر في ثوانٍ!
+    </div>
+  </section>
+
+  <!-- 3) الحالة الحدّية والتصور الخاطئ -->
+  <section class="screen" data-screen>
+    <div class="guide-slot" data-say="فخّان يقع فيهما كثيرون في مكتب البريد. جرّب الإجابة قبل أن أكشف لك السر!"></div>
+    <span class="kicker k-yellow">حالة حدّية · فخّان شائعان</span>
+    <h2>خفية أم ظاهرة؟ ومحذوفة أم محفوظة؟</h2>
+
+    <div class="mini-q">
+      <p class="q">أرسلتَ واجبك إلى معلمك، وأضفتَ مدير المدرسة في خانة <b>نسخة مخفية · <span class="ltr">Bcc</span></b>. هل يرى المعلم اسم المدير في الرسالة؟</p>
+      <div class="options" id="bccOptions">
+        <button class="opt" data-bcc="seen">نعم، يظهر اسم كل من أُرسلت إليه الرسالة</button>
+        <button class="opt" data-bcc="hidden">لا، مستلمو النسخة المخفية لا يظهرون لأحد</button>
+      </div>
+      <div class="feedback" id="bccFeedback" role="status"></div>
+    </div>
+
+    <div class="mini-q">
+      <p class="q">حذفتَ رسالة شهادة التقدير <b>بالخطأ</b>! هل ضاعت منك إلى الأبد فورًا؟</p>
+      <div class="options" id="trashOptions">
+        <button class="opt" data-trash="gone">نعم، الحذف يمحو الرسالة نهائيًا في اللحظة نفسها</button>
+        <button class="opt" data-trash="kept">لا، تنتقل إلى مجلد المهملات ويمكن استرجاعها منه</button>
+      </div>
+      <div class="feedback" id="trashFeedback" role="status"></div>
+    </div>
+
+    <div class="note">
+      <b>قاعدة مكتب البريد:</b> <b>نسخة · <span class="ltr">Cc</span></b> ظاهرة يراها جميع المستلمين، و<b>نسخة مخفية · <span class="ltr">Bcc</span></b> تخفي مستلميها عن بعضهم. والحذف ينقل الرسالة إلى <b>المهملات</b> أولًا، فتستطيع استرجاعها قبل حذفها نهائيًا بعد فترة.
+    </div>
+  </section>
+
+  <!-- 4) بناء المفهوم -->
+  <section class="screen" data-screen>
+    <div class="guide-slot" data-say="الآن نفكّك رسالة بريد نموذجية جزءًا جزءًا… انقر أجزاءها واحدًا واحدًا!"></div>
+    <span class="kicker">بناء المفهوم · أجزاء الرسالة</span>
+    <h2>رسالة نموذجية في مكتب البريد ✉️</h2>
+    <p>هذه رسالة كاملة الأجزاء. <b>انقر أي جزء فيها</b> — أو أحد الأزرار الملونة تحتها — لتتعرّف على وظيفته ومصطلحه:</p>
+
+    <div class="mail-window">
+      <div class="mail-bar"><span>✉️ رسالة جديدة</span><span class="dots" aria-hidden="true">🔴🟡🟢</span></div>
+      <button class="mail-row" data-part="address" title="انقر لتعرف وظيفة عنوان البريد">
+        <span class="r-label">إلى:</span>
+        <span class="r-val ltr">teacher@school.edu.sa</span>
+      </button>
+      <button class="mail-row" data-part="cc" title="انقر لتعرف وظيفة النسخة">
+        <span class="r-label">نسخة Cc:</span>
+        <span class="r-val ltr">supervisor@school.edu.sa</span>
+      </button>
+      <button class="mail-row" data-part="bcc" title="انقر لتعرف وظيفة النسخة المخفية">
+        <span class="r-label">نسخة مخفية Bcc:</span>
+        <span class="r-val ltr">principal@school.edu.sa</span>
+      </button>
+      <button class="mail-row" data-part="subject" title="انقر لتعرف وظيفة الموضوع">
+        <span class="r-label">الموضوع:</span>
+        <span class="r-val">واجب مهارات رقمية – الدرس الثاني – محمد، أول متوسط (أ)</span>
+      </button>
+      <div class="mail-body">
+        السلام عليكم ورحمة الله وبركاته،<br>
+        أستاذي الفاضل، أرفق لكم واجب الدرس الثاني بعد إتمامه. شكرًا لكم.<br>
+        <span style="color:var(--muted);font-weight:800">محمد – أول متوسط (أ)</span>
+      </div>
+      <button class="mail-row" data-part="attachment" title="انقر لتعرف وظيفة المرفق">
+        <span class="r-label">المرفق:</span>
+        <span class="attach-chip">📎 واجب-المهارات-الرقمية.pdf</span>
+      </button>
+      <button class="spam-banner" data-part="spam" title="انقر لتعرف الرسائل غير المرغوبة">
+        🚫 في مجلد آخر تنتظر رسالة مشبوهة: «اربح هاتفًا مجانًا! أرسل كلمة مرورك الآن»
+      </button>
+    </div>
+
+    <div class="part-btns">
+      <button class="part-btn pb-blue" data-part="address">عنوان البريد · <span class="ltr">Email Address</span></button>
+      <button class="part-btn pb-red" data-part="subject">الموضوع · <span class="ltr">Subject</span></button>
+      <button class="part-btn pb-amber" data-part="attachment">المرفق · <span class="ltr">Attachment</span></button>
+      <button class="part-btn pb-mint" data-part="cc">نسخة · <span class="ltr">Cc</span></button>
+      <button class="part-btn pb-violet" data-part="bcc">نسخة مخفية · <span class="ltr">Bcc</span></button>
+      <button class="part-btn pb-pink" data-part="spam">الرسائل غير المرغوبة · <span class="ltr">Spam</span></button>
+    </div>
+
+    <div class="part-explain" id="partExplain" role="status"></div>
+    <p class="hint-tap" id="partHint">👆 انقر أجزاء الرسالة الستة واحدًا واحدًا</p>
+  </section>
+
+  <!-- 5) المثال التفاعلي خطوة خطوة -->
+  <section class="screen" data-screen>
+    <div class="guide-slot" data-say="الآن مثال واحد نركّز عليه معًا: إرسال واجبك إلى معلمك. تقدّم بالخطوات على مهلك، ولاحظ العنصر المظلّل بالأصفر في كل خطوة!"></div>
+    <span class="kicker k-blue">مثال تفاعلي · خطوة خطوة</span>
+    <h2>نرسل الواجب إلى المعلم معًا 📤</h2>
+    <p>خمس خطوات تصنع رسالة رسمية تصل لصاحبها. تنقّل بينها بأزرار <b>السابق</b> و<b>الخطوة التالية</b>، أو اضغط <b>فهمت تمامًا</b> إن كنت جاهزًا للتطبيق:</p>
+
+    <div class="example-card">
+      <span class="example-tag">✉️ مثال: إرسال واجب مهارات رقمية</span>
+      <div class="step-dots" id="stepDots" aria-hidden="true"></div>
+      <div class="step-view">
+        <div class="step-title" id="stepTitle"></div>
+        <div class="mail-window" style="margin:10px 0;text-align:right">
+          <div class="mail-bar"><span>✉️ رسالة جديدة</span><span class="dots" aria-hidden="true">🔴🟡🟢</span></div>
+          <div class="mail-row" id="exTo"><span class="r-label">إلى:</span><span class="r-val ltr">teacher@school.edu.sa</span></div>
+          <div class="mail-row" id="exSubject"><span class="r-label">الموضوع:</span><span class="r-val">واجب مهارات رقمية – الدرس الثاني – محمد، أول متوسط (أ)</span></div>
+          <div class="mail-body" id="exBody">السلام عليكم ورحمة الله وبركاته،<br>أستاذي الفاضل، أرفق لكم واجب الدرس الثاني بعد إتمامه. شكرًا لكم.<br><span style="color:var(--muted);font-weight:800">محمد – أول متوسط (أ)</span></div>
+          <div class="mail-row" id="exAttach"><span class="r-label">المرفق:</span><span class="attach-chip">📎 واجب-المهارات-الرقمية.pdf</span></div>
+          <div class="send-row" id="exSend">
+            <span class="btn red" style="pointer-events:none">إرسال 📤</span>
+            <span style="font-weight:800;color:var(--muted)">ثم تحقّق في مجلد «المرسلة»</span>
+          </div>
+          <div class="sent-ok" id="exSentOk">✅ ظهرت الرسالة في مجلد «المرسلة»… وصلت بنجاح!</div>
+        </div>
+        <p class="step-text" id="stepText"></p>
+      </div>
+      <div class="step-nav">
+        <button class="btn ghost" id="stepPrev">→ السابق</button>
+        <button class="btn red" id="stepNext">الخطوة التالية ←</button>
+        <button class="btn mint" id="stepSkip">فهمت تمامًا ✅</button>
+      </div>
+      <button class="to-challenges" data-goto="7">الانتقال مباشرة إلى التحديات ⭐</button>
+    </div>
+  </section>
+
+  <!-- 6) التطبيق بسقالات -->
+  <section class="screen" data-screen>
+    <div class="guide-slot" data-say="ثلاثة مواقف حقيقية من مكتب البريد. اختر التصرف الصحيح في كل موقف، وسأشرح لك سبب صواب اختيارك أو خطئه!"></div>
+    <span class="kicker k-mint">تطبيق · مواقف من مكتب البريد</span>
+    <h2>تصرّف كساعي بريد رقمي 📮</h2>
+
+    <div class="mini-q">
+      <p class="q"><b>الموقف الأول:</b> تريد إرسال تقريرك إلى معلمك ومدير المدرسة معًا، <b>دون أن يرى كلٌّ منهما</b> أن الآخر استلم الرسالة نفسها. ماذا تفعل؟</p>
+      <div class="options" data-apply="1">
+        <button class="opt" data-val="cc">أضعهما معًا في خانة نسخة · <span class="ltr">Cc</span></button>
+        <button class="opt" data-val="bcc">أضعهما في خانة نسخة مخفية · <span class="ltr">Bcc</span></button>
+        <button class="opt" data-val="subject">أكتب اسميهما في موضوع الرسالة</button>
+      </div>
+      <div class="feedback" id="applyFb1" role="status"></div>
+    </div>
+
+    <div class="mini-q">
+      <p class="q"><b>الموقف الثاني:</b> مشروعك مقطع فيديو حجمه كبير جدًا، ورفض البريد إرساله كمرفق. ما الحل الأذكى؟</p>
+      <div class="options" data-apply="2">
+        <button class="opt" data-val="retry">أعيد الإرسال مرات كثيرة حتى يقبل البريد الملف</button>
+        <button class="opt" data-val="split">أقسّم الفيديو إلى عشرين رسالة صغيرة</button>
+        <button class="opt" data-val="link">أضغط الملف، أو أرفعه على التخزين السحابي وأرسل رابط مشاركته</button>
+      </div>
+      <div class="feedback" id="applyFb2" role="status"></div>
+    </div>
+
+    <div class="mini-q">
+      <p class="q"><b>الموقف الثالث:</b> إعلان مزعج من متجر لا تعرفه يصلك كل يوم ويزحم صندوقك. ما التصرف الصحيح؟</p>
+      <div class="options" data-apply="3">
+        <button class="opt" data-val="delete">أحذفه كل يوم وأتحمّل إزعاجه</button>
+        <button class="opt" data-val="spam">أنقله إلى الرسائل غير المرغوبة وأحظر مرسله</button>
+        <button class="opt" data-val="reply">أرد عليه طالبًا التوقف وأعطيه بياناتي</button>
+      </div>
+      <div class="feedback" id="applyFb3" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 7) التحديات -->
+  <section class="screen" data-screen>
+    <div class="guide-slot" data-say="ثلاثة تحديات وثلاث نجوم بانتظارك يا ساعي البريد! أجب بهدوء، وإن أخطأت سأشرح لك السبب لتتعلم وتعيد المحاولة."></div>
+    <span class="kicker k-yellow">تحديات · اجمع النجوم الثلاث ⭐</span>
+    <h2>تحديات مكتب البريد</h2>
+
+    <div class="challenge c1" id="ch1">
+      <div class="ch-head"><span class="ch-title">التحدي الأول · موضوع يصل بصاحبه</span><span class="ch-star">⭐</span></div>
+      <p class="q">أيّ موضوع رسالة هو <b>الأوضح</b> لمعلمك حين يبحث عن واجبك بين مئات الرسائل؟</p>
+      <div class="options">
+        <button class="opt" data-ch="1" data-val="short">واجب</button>
+        <button class="opt" data-ch="1" data-val="clear">واجب مهارات رقمية – الدرس الثاني – محمد، أول متوسط (أ)</button>
+        <button class="opt" data-ch="1" data-val="loud">مهم جدًا!!! افتح بسرعة!!!</button>
+      </div>
+      <div class="feedback" id="fb1" role="status"></div>
+    </div>
+
+    <div class="challenge c2" id="ch2">
+      <div class="ch-head"><span class="ch-title">التحدي الثاني · أين أتحقق؟</span><span class="ch-star">⭐</span></div>
+      <p class="q">ضغطتَ زر «إرسال» لواجبك، وتريد التأكد أنه <b>خرج من بريدك فعلًا</b>. أين تتحقق؟</p>
+      <div class="options">
+        <button class="opt" data-ch="2" data-val="sent">في مجلد «المرسلة»</button>
+        <button class="opt" data-ch="2" data-val="trash">في مجلد «المهملات»</button>
+        <button class="opt" data-ch="2" data-val="spam">في مجلد «الرسائل غير المرغوبة»</button>
+      </div>
+      <div class="feedback" id="fb2" role="status"></div>
+    </div>
+
+    <div class="challenge c3" id="ch3">
+      <div class="ch-head"><span class="ch-title">التحدي الثالث · انقل المهارة لموقف جديد</span><span class="ch-star">⭐</span></div>
+      <p class="q">وصلتك رسالة من عنوان مجهول: «مبروك! ربحت هاتفًا، أرسل كلمة مرورك لتستلمه». ما تصرفك الصحيح؟</p>
+      <div class="options">
+        <button class="opt" data-ch="3" data-val="send">أرسل كلمة مروري بسرعة قبل أن تنتهي الجائزة</button>
+        <button class="opt" data-ch="3" data-val="forward">أعيد إرسال الرسالة إلى أصدقائي ليربحوا معي</button>
+        <button class="opt" data-ch="3" data-val="report">لا أفتح روابطها ولا أرسل كلمة مروري، وأنقلها إلى الرسائل غير المرغوبة وأخبر معلمي</button>
+      </div>
+      <div class="feedback" id="fb3" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 8) الإغلاق والجواز -->
+  <section class="screen" data-screen>
+    <div class="guide-slot" data-say="وصلنا لنهاية المحطة! أجب عن سؤالنا المركزي، ثم افتح جوازك واحتفل بختمك 🎉"></div>
+    <span class="kicker k-mint">الإغلاق · بطاقة الخروج والجواز</span>
+    <h2>عدنا إلى سؤالنا المركزي</h2>
+
+    <div class="big-question">
+      <small>السؤال المركزي</small>
+      كيف أرسل رسالة رسمية تصل لصاحبها، وأجدها بعد شهر في ثوانٍ؟
+    </div>
+
+    <label class="field" for="exitAnswer">بطاقة الخروج: اكتب إجابتك في جملة أو جملتين بكلماتك:</label>
+    <textarea id="exitAnswer" placeholder="أرسل رسالة رسمية بأن… وأجدها بعد شهر لأن…"></textarea>
+    <div style="margin-top:14px">
+      <button class="btn mint" id="compareBtn">قارن إجابتي بنموذج</button>
+    </div>
+    <div class="model-answer" id="modelAnswer" role="status">
+      <b>إجابة نموذجية:</b> أكتب <b>عنوان بريد</b> صحيحًا للمستلم، و<b>موضوعًا واضحًا</b> يدل على الرسالة وصاحبها، ونصًّا مهذبًا مختصرًا، وأرفق الملف المطلوب، ثم أراجع كل شيء قبل الإرسال وأتحقق في مجلد <b>المرسلة</b>. وأجدها بعد شهر في ثوانٍ لأنني <b>أفرز بريدي في مجلدات</b> وأبحث بالموضوع الواضح، وأبعد المشبوه إلى <b>الرسائل غير المرغوبة</b> بدل حذف كل شيء.
+    </div>
+
+    <div class="passport-cover" id="passportCover">
+      <div class="p-emblem">🛂</div>
+      <div class="p-title">جواز مدينة المهارات الرقمية</div>
+      <div class="p-sub">اختم كل محطة… واجمع نجومك في الطريق ⭐</div>
+    </div>
+    <div class="passport-actions">
+      <button class="btn violet" id="openPassportBtn">افتح الجواز 📖</button>
+      <button class="btn" id="downloadPassportBtn">تحميل الجواز ⬇️</button>
+      <button class="btn amber" id="printPassportBtn">طباعة الجواز 🖨️</button>
+    </div>
+
+    <div class="passport-open" id="passportOpen">
+      <div class="pp-head">🛂 أختام محطات المدينة</div>
+      <div class="stamp-grid" id="stampGrid"></div>
+      <div class="pp-fields">
+        <div class="pp-field"><small>اسم حامل الجواز</small><b id="passportName">—</b></div>
+        <div class="pp-field"><small>لقبك في المدينة</small><b id="passportTitle">ساعي بريد رقمي</b></div>
+        <div class="pp-field"><small>النجوم المكتسبة</small><b id="passportStars">⭐ 0 من 3</b></div>
+        <div class="pp-field"><small>مهارة هذه المحطة</small><b>إرسال رسالة رسمية بموضوع واضح ومرفق، وتنظيم البريد في مجلدات</b></div>
+      </div>
+      <div class="passport-actions">
+        <button class="btn mint" id="nextStationBtn">المحطة التالية 🛡️</button>
+        <button class="btn ghost" id="prevPageBtn">الصفحة السابقة</button>
+      </div>
+      <div class="next-station" id="nextStationInfo" style="display:none">
+        🛡️ <b>المحطة التالية: درع الأمان.</b> بعد أن تعلّمتَ إرسال رسائلك وتنظيم بريدك في مكتب البريد، ستتعلّم هناك كيف تحمي حساباتك وبياناتك وكلمات مرورك أثناء الاتصال بالإنترنت.
+      </div>
+    </div>
+
+    <div class="restart-box">
+      <p>⚠️ بدء رحلة جديدة يحذف أختامك ونجومك وتقدّمك في هذا الدرس.</p>
+      <button class="btn red" id="restartBtn">بدء رحلة جديدة</button>
+    </div>
+  </section>
+
+  <div class="screen-nav" id="screenNav">
+    <button class="btn ghost" id="prevBtn">→ السابق</button>
+    <button class="btn red" id="nextBtn">التالي ←</button>
+  </div>
+
+  <footer>درس تفاعلي من إعداد: فهد</footer>
+</div>
+
+<!-- مشهد خريطة المدينة -->
+<div class="map-overlay" id="mapOverlay" role="dialog" aria-label="خريطة مدينة المهارات الرقمية">
+  <div class="map-inner">
+    <div class="map-head">
+      <h2>🗺️ خريطة مدينة المهارات الرقمية</h2>
+      <button class="btn red" id="closeMapBtn">إغلاق الخريطة ✕</button>
+    </div>
+    <p style="font-weight:700;color:var(--muted)">ثماني محطات في رحلتك… أنت الآن في المحطة الثانية: <b>مكتب البريد ✉️</b></p>
+
+    <div class="growth">
+      <div class="g-row"><span>🌱 نمو المدينة</span><span id="growthPct">25٪</span></div>
+      <div class="g-bar"><i id="growthFill" style="width:25%"></i></div>
+    </div>
+
+    <div class="station-grid" id="stationGrid"></div>
+
+    <div class="path-card">
+      <h3>🚂 المسار المقترح</h3>
+      <ol class="path-list" id="pathList"></ol>
+    </div>
+
+    <svg class="city-svg" viewBox="0 0 900 190" role="img" aria-label="رسوم مدينة كرتونية وقطار ومكتب بريد">
+      <circle cx="810" cy="42" r="30" fill="#ffc93c"/>
+      <g>
+        <rect x="30" y="70" width="86" height="92" rx="10" fill="#ff8a8e"/>
+        <rect x="128" y="42" width="76" height="120" rx="10" fill="#8b7cf6"/>
+        <rect x="216" y="84" width="92" height="78" rx="10" fill="#4fe0a8"/>
+        <rect x="320" y="30" width="82" height="132" rx="10" fill="#5aa2f5"/>
+        <rect x="414" y="66" width="88" height="96" rx="10" fill="#ffd35c"/>
+        <rect x="514" y="48" width="78" height="114" rx="10" fill="#ff9ecb"/>
+        <rect x="604" y="80" width="94" height="82" rx="10" fill="#ffb35c"/>
+        <rect x="710" y="56" width="80" height="106" rx="10" fill="#7ad3f7"/>
+      </g>
+      <g fill="#ffffff" opacity=".9">
+        <rect x="48" y="88" width="18" height="18" rx="4"/><rect x="78" y="88" width="18" height="18" rx="4"/>
+        <rect x="48" y="118" width="18" height="18" rx="4"/><rect x="78" y="118" width="18" height="18" rx="4"/>
+        <rect x="146" y="62" width="18" height="18" rx="4"/><rect x="172" y="62" width="18" height="18" rx="4"/>
+        <rect x="146" y="94" width="18" height="18" rx="4"/><rect x="172" y="94" width="18" height="18" rx="4"/>
+        <rect x="338" y="52" width="18" height="18" rx="4"/><rect x="366" y="52" width="18" height="18" rx="4"/>
+        <rect x="338" y="84" width="18" height="18" rx="4"/><rect x="366" y="84" width="18" height="18" rx="4"/>
+        <rect x="532" y="70" width="18" height="18" rx="4"/><rect x="558" y="70" width="18" height="18" rx="4"/>
+        <rect x="728" y="76" width="18" height="18" rx="4"/><rect x="756" y="76" width="18" height="18" rx="4"/>
+      </g>
+      <g>
+        <rect x="596" y="58" width="110" height="104" rx="10" fill="#fff"/>
+        <path d="M586 66 L651 26 L716 66 L700 66 L651 38 L602 66 Z" fill="#f25ba7"/>
+        <rect x="636" y="104" width="30" height="58" rx="6" fill="#fff3d1"/>
+        <rect x="610" y="76" width="82" height="34" rx="8" fill="#fff" stroke="#f25ba7" stroke-width="4"/>
+        <path d="M612 78 L651 104 L690 78" fill="none" stroke="#f25ba7" stroke-width="4" stroke-linecap="round"/>
+        <text x="651" y="100" text-anchor="middle" font-size="20">✉️</text>
+      </g>
+      <rect x="0" y="162" width="900" height="10" fill="#2fce8f"/>
+      <g>
+        <rect x="330" y="118" width="150" height="40" rx="16" fill="#ff5a5f"/>
+        <rect x="344" y="128" width="30" height="20" rx="6" fill="#fff"/>
+        <rect x="386" y="128" width="30" height="20" rx="6" fill="#fff"/>
+        <rect x="428" y="128" width="30" height="20" rx="6" fill="#fff"/>
+        <rect x="486" y="126" width="104" height="32" rx="14" fill="#ffc93c"/>
+        <rect x="500" y="134" width="26" height="16" rx="5" fill="#fff"/>
+        <rect x="538" y="134" width="26" height="16" rx="5" fill="#fff"/>
+        <circle cx="362" cy="162" r="11" fill="#173a5e"/><circle cx="448" cy="162" r="11" fill="#173a5e"/>
+        <circle cx="516" cy="162" r="10" fill="#173a5e"/><circle cx="566" cy="162" r="10" fill="#173a5e"/>
+      </g>
+    </svg>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn-start" id="mapStartBtn" style="margin-top:6px">إلى مكتب البريد ✉️</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- فقاعات المرشد نُور ---------- */
+  var avatarSVG = "<svg viewBox='0 0 160 130'><line x1='80' y1='8' x2='80' y2='30' stroke='#8b7cf6' stroke-width='7' stroke-linecap='round'/><circle cx='80' cy='10' r='10' fill='#ffc93c'/><rect x='30' y='30' width='100' height='84' rx='30' fill='#fff' stroke='#cfe8f7' stroke-width='5'/><rect x='42' y='46' width='76' height='52' rx='22' fill='#173a5e'/><circle cx='64' cy='68' r='8' fill='#5eeab0'/><circle cx='96' cy='68' r='8' fill='#5eeab0'/><path d='M64 86 Q80 98 96 86' stroke='#ffc93c' stroke-width='6' fill='none' stroke-linecap='round'/></svg>";
+  Array.prototype.forEach.call(document.querySelectorAll(".guide-slot"), function(slot){
+    slot.className = "guide";
+    slot.innerHTML = "<div class='avatar' aria-hidden='true'>" + avatarSVG + "</div>" +
+      "<div class='bubble'><div class='who'>نُور</div><p>" + slot.getAttribute("data-say") + "</p></div>";
+  });
+
+  var screens = Array.prototype.slice.call(document.querySelectorAll("[data-screen]"));
+  var current = 0;
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var screenNav = document.getElementById("screenNav");
+  var progressFill = document.getElementById("progressFill");
+  var screenCount = document.getElementById("screenCount");
+  var nameInput = document.getElementById("studentName");
+
+  /* ---------- بيانات محطات المدينة ---------- */
+  var stations = [
+    {name:"بوابة الشبكة",   icon:"🌐", cls:"sc-blue",   state:"done",   desc:"الاتصال بالإنترنت: كيف تتصل الأجهزة وتتحدث معًا عبر الشبكة."},
+    {name:"مكتب البريد",    icon:"✉️", cls:"sc-pink",   state:"here",   desc:"إرسال واستقبال رسائل البريد الإلكتروني وتنظيمه في مجلدات."},
+    {name:"درع الأمان",     icon:"🛡️", cls:"sc-mint",   state:"next",   desc:"حماية حساباتك وبياناتك وكلمات مرورك أثناء الاتصال بالإنترنت."},
+    {name:"غرفة القرار",    icon:"⚖️", cls:"sc-red",    state:"locked", desc:"الدوال المنطقية IF: علّم الحاسب أن يقرّر بنفسه."},
+    {name:"مرصد المخططات",  icon:"📊", cls:"sc-violet", state:"locked", desc:"تنسيق المخططات: عرض الأرقام لتُقرأ من نظرة واحدة."},
+    {name:"مسرح الأفكار",   icon:"🎭", cls:"sc-yellow", state:"locked", desc:"الشرائح والنصوص والصور: فكرة واحدة واضحة في كل شريحة."},
+    {name:"استوديو الوسائط",icon:"🎬", cls:"sc-orange", state:"locked", desc:"إنتاج الوسائط المتعددة وتحريرها بالصوت والصورة والحركة."},
+    {name:"ورشة الروبوت",   icon:"🤖", cls:"sc-blue",   state:"locked", desc:"برمجة الروبوت الافتراضي وتحريكه بالأوامر."}
+  ];
+  var stars = 0;
+  var wonChallenges = {};
+
+  function stationStars(st){
+    if (st.state === "done") return "⭐⭐⭐";
+    if (st.state === "here"){
+      var out = "";
+      for (var i = 0; i < 3; i++) out += i < stars ? "⭐" : "<span class='off'>⭐</span>";
+      return out;
+    }
+    return "<span class='off'>⭐⭐⭐</span>";
+  }
+  function stateLabel(st){
+    if (st.state === "done") return "✓ منجزة";
+    if (st.state === "here") return "📍 أنت هنا · هذا الدرس";
+    if (st.state === "next") return "المحطة التالية";
+    return "🔒 قادمة";
+  }
+  function renderMap(){
+    document.getElementById("stationGrid").innerHTML = stations.map(function(st, i){
+      return "<div class='station-card " + st.cls + (st.state === "here" ? " here" : "") +
+        (st.state === "locked" ? " locked" : "") + "'>" +
+        "<span class='s-num'>" + (i + 1) + "</span>" +
+        "<div class='s-stars'>" + stationStars(st) + "</div>" +
+        "<div class='s-ico'>" + st.icon + "</div>" +
+        "<div class='s-name'>" + st.name + "</div>" +
+        "<div class='s-state'>" + stateLabel(st) + "</div></div>";
+    }).join("");
+    var colors = ["#2f80ed","#f25ba7","#1fb87e","#ff5a5f","#8b7cf6","#dd9a00","#ff8c1a","#2f80ed"];
+    document.getElementById("pathList").innerHTML = stations.map(function(st, i){
+      return "<li><span class='p-num' style='background:" + colors[i] + "'>" + (i + 1) + "</span>" +
+        "<span><b>" + st.icon + " " + st.name + "</b> — " + st.desc +
+        " <b>(" + stateLabel(st) + ")</b></span></li>";
+    }).join("");
+  }
+  function renderStamps(){
+    document.getElementById("stampGrid").innerHTML = stations.map(function(st){
+      var filled = (st.state === "done" || st.state === "here");
+      return "<div class='stamp-circle" + (filled ? " filled" : "") + "'><span>" +
+        "<span class='st-ico'>" + st.icon + "</span>" + st.name +
+        (filled ? "<br>✓ مختومة" : "<br>بانتظارك") + "</span></div>";
+    }).join("");
+  }
+
+  /* ---------- تنقّل الشاشات ---------- */
+  function show(i){
+    current = Math.max(0, Math.min(screens.length - 1, i));
+    screens.forEach(function(s, idx){ s.classList.toggle("active", idx === current); });
+    progressFill.style.width = ((current + 1) / screens.length * 100) + "%";
+    screenCount.textContent = "الشاشة " + (current + 1) + " من " + screens.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === screens.length - 1;
+    screenNav.style.display = current === 0 ? "none" : "flex";
+    window.scrollTo({top: 0, behavior: "smooth"});
+    speakCurrent();
+  }
+  prevBtn.addEventListener("click", function(){ show(current - 1); });
+  nextBtn.addEventListener("click", function(){ show(current + 1); });
+  document.getElementById("startBtn").addEventListener("click", function(){ show(1); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(b){
+    b.addEventListener("click", function(){ show(parseInt(b.getAttribute("data-goto"), 10)); });
+  });
+
+  /* ---------- الخريطة والجواز من الشريط العلوي ---------- */
+  var mapOverlay = document.getElementById("mapOverlay");
+  function openMap(){ renderMap(); mapOverlay.classList.add("open"); mapOverlay.scrollTop = 0; }
+  function closeMap(){ mapOverlay.classList.remove("open"); }
+  document.getElementById("navMap").addEventListener("click", openMap);
+  document.getElementById("navTour").addEventListener("click", openMap);
+  document.getElementById("tourLink").addEventListener("click", openMap);
+  document.getElementById("closeMapBtn").addEventListener("click", closeMap);
+  document.getElementById("mapStartBtn").addEventListener("click", function(){
+    closeMap(); show(current === 0 ? 1 : current);
+  });
+  document.getElementById("navPassport").addEventListener("click", function(){
+    show(screens.length - 1); openPassport();
+  });
+
+  /* ---------- الصوت: قراءة فقاعة المرشد ---------- */
+  var soundOn = false;
+  var soundBtn = document.getElementById("navSound");
+  function speakCurrent(){
+    if (!soundOn || !("speechSynthesis" in window)) return;
+    var bubble = screens[current].querySelector(".guide .bubble p, .bubble-main");
+    if (!bubble) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(bubble.textContent.replace(/[🤖✉️📥🎉⭐🛡️]/g, ""));
+    u.lang = "ar-SA"; u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  }
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? "🔊 الصوت" : "🔇 الصوت";
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (soundOn) speakCurrent();
+    else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+
+  /* ---------- النجوم والتغذية الراجعة ---------- */
+  function renderStars(){
+    document.getElementById("starsCount").textContent = stars;
+    document.getElementById("passportStars").textContent = "⭐ " + stars + " من 3";
+  }
+  function awardStar(ch){
+    if (wonChallenges[ch]) return;
+    wonChallenges[ch] = true;
+    stars++;
+    document.getElementById("ch" + ch).classList.add("won");
+    renderStars();
+  }
+  function feedback(el, good, html){
+    el.className = "feedback show " + (good ? "good" : "bad");
+    el.innerHTML = html;
+  }
+  function markOptions(container, chosenBtn, isCorrect){
+    Array.prototype.forEach.call(container.querySelectorAll(".opt"), function(b){
+      b.classList.remove("correct", "wrong");
+    });
+    chosenBtn.classList.add(isCorrect ? "correct" : "wrong");
+  }
+
+  /* ---------- الخطّاف ---------- */
+  var hookBox = document.getElementById("hookOptions");
+  hookBox.addEventListener("click", function(e){
+    var btn = e.target.closest(".opt"); if (!btn) return;
+    var val = btn.getAttribute("data-hook");
+    markOptions(hookBox, btn, val === "sort");
+    if (val === "sort"){
+      feedback(document.getElementById("hookFeedback"), true,
+        "🎉 <b>أحسنت!</b> الفرز في مجلدات يحفظ المهم — واجبات معلمك وشهادة تقديرك — ويبعد الإعلانات والمشبوه عن طريقك، فتجد أي رسالة بعد شهر في ثوانٍ.");
+    } else {
+      feedback(document.getElementById("hookFeedback"), false,
+        "⚠️ <b>انتبه!</b> حذف كل شيء يضيّع واجبات معلمك وشهادة تقديرك مع الإعلانات المزعجة. الصندوق المزدحم لا يحتاج حذفًا شاملًا، بل <b>فرزًا في مجلدات</b> حسب نوع الرسالة. جرّب الفرز بنفسك في الشاشة التالية!");
+    }
+  });
+
+  /* ---------- الاستكشاف: فرز البريد ---------- */
+  var folders = [
+    {id:"important", name:"مهم",          icon:"⭐", cls:"f-important"},
+    {id:"friends",   name:"أصدقاء",       icon:"🧑‍🤝‍🧑", cls:"f-friends"},
+    {id:"ads",       name:"إعلانات",      icon:"📣", cls:"f-ads"},
+    {id:"spam",      name:"غير مرغوبة",   icon:"🚫", cls:"f-spam"}
+  ];
+  var messages = [
+    {id:"m1", icon:"📚", from:"معلم المهارات الرقمية", subj:"واجب الدرس الثاني", snip:"سلّم واجبك بالبريد قبل يوم الخميس…", folder:"important",
+     why:"رسالة المعلم عن الواجب مهمة وتحتاج متابعة، فمكانها مجلد «مهم» حتى لا تضيع بين الإعلانات."},
+    {id:"m2", icon:"🛍️", from:"متجر الألعاب", subj:"خصم 50٪ اليوم فقط!", snip:"اشترِ الآن قبل نفاد الكمية…", folder:"ads",
+     why:"إعلان متجر يروّج لمنتج، فمكانه مجلد «إعلانات» بعيدًا عن رسائلك المهمة."},
+    {id:"m3", icon:"⚽", from:"صديقك خالد", subj:"مباراة يوم الجمعة", snip:"تعال نلعب بعد العصر في الملعب…", folder:"friends",
+     why:"رسالة شخصية من صديقك، فمكانها مجلد «أصدقاء» لتجدها بسرعة متى أردت."},
+    {id:"m4", icon:"🔔", from:"منصة مدرستي", subj:"تنبيه: درس جديد متاح", snip:"تمت إضافة درس البريد الإلكتروني…", folder:"important",
+     why:"تنبيه المنصة التعليمية يخص دراستك، فمكانه مجلد «مهم» حتى لا يفوتك."},
+    {id:"m5", icon:"🎁", from:"عنوان مجهول", subj:"اربح هاتفًا مجانًا!", snip:"أرسل بياناتك الآن لتستلم جائزتك…", folder:"spam",
+     why:"عرض مشبوه من مرسل مجهول يطلب بياناتك، فمكانه «الرسائل غير المرغوبة» ولا تفتح روابطه أبدًا."},
+    {id:"m6", icon:"🏆", from:"إدارة المدرسة", subj:"شهادة تقدير لتفوقك", snip:"يسرّنا منحك شهادة تقدير…", folder:"important",
+     why:"شهادة تقدير من إدارة مدرستك وثيقة مهمة، فمكانها مجلد «مهم» محفوظة لا تُحذف."}
+  ];
+  var selectedMsg = null;
+  var sortedCount = 0;
+  var folderCounts = {important:0, friends:0, ads:0, spam:0};
+  var msgList = document.getElementById("msgList");
+  var folderRow = document.getElementById("folderRow");
+  var sortFeedback = document.getElementById("sortFeedback");
+  var sortHint = document.getElementById("sortHint");
+
+  function renderMessages(){
+    msgList.innerHTML = messages.map(function(m){
+      var done = m.done;
+      return "<button class='msg-card" + (done ? " sorted" : "") +
+        (selectedMsg === m.id ? " sel" : "") + "' data-msg='" + m.id + "'" +
+        (done ? " disabled" : "") + ">" +
+        "<span class='m-ico'>" + m.icon + "</span><span>" +
+        "<span class='m-from'>" + m.from + "</span><br>" +
+        "<span class='m-subj'>" + m.subj + "</span><br>" +
+        "<span class='m-snip'>" + m.snip + "</span></span>" +
+        (done ? "<span class='m-done'>✓ في مجلد " + folderName(m.folder) + "</span>" : "") +
+        "</button>";
+    }).join("");
+  }
+  function folderName(id){
+    for (var i = 0; i < folders.length; i++) if (folders[i].id === id) return folders[i].name;
+    return id;
+  }
+  function renderFolders(){
+    folderRow.innerHTML = folders.map(function(f){
+      var inside = messages.filter(function(m){ return m.done && m.folder === f.id; })
+        .map(function(m){ return "<span>" + m.icon + " " + m.subj + "</span>"; }).join("");
+      return "<button class='folder " + f.cls + "' data-folder='" + f.id + "'>" +
+        "<span class='f-ico'>" + f.icon + "</span>" + f.name +
+        "<span class='f-count'>" + folderCounts[f.id] + " رسالة</span>" +
+        (inside ? "<span class='f-mails'>" + inside + "</span>" : "") +
+        "</button>";
+    }).join("");
+  }
+  function renderSortMeter(){
+    var pct = Math.round(sortedCount / messages.length * 100);
+    document.getElementById("sortPct").textContent = pct + "٪";
+    document.getElementById("sortFill").style.width = pct + "%";
+  }
+  renderMessages(); renderFolders(); renderSortMeter();
+
+  msgList.addEventListener("click", function(e){
+    var card = e.target.closest(".msg-card"); if (!card || card.disabled) return;
+    selectedMsg = card.getAttribute("data-msg");
+    var m = messages.filter(function(x){ return x.id === selectedMsg; })[0];
+    sortHint.textContent = "✅ حدّدتَ رسالة «" + m.subj + "»… الآن انقر مجلدها الصحيح 👇";
+    renderMessages();
+  });
+  folderRow.addEventListener("click", function(e){
+    var btn = e.target.closest(".folder"); if (!btn) return;
+    var fid = btn.getAttribute("data-folder");
+    if (!selectedMsg){
+      feedback(sortFeedback, false, "👆 <b>اختر رسالة أولًا</b> من القائمة أعلاه، ثم انقر مجلدها هنا.");
+      return;
+    }
+    var m = messages.filter(function(x){ return x.id === selectedMsg; })[0];
+    if (m.folder === fid){
+      m.done = true;
+      sortedCount++;
+      folderCounts[fid]++;
+      selectedMsg = null;
+      renderMessages(); renderFolders(); renderSortMeter();
+      if (sortedCount === messages.length){
+        sortHint.textContent = "🎉 صندوقك منظّم بالكامل!";
+        feedback(sortFeedback, true,
+          "🏆 <b>رائع يا ساعي البريد!</b> فرزتَ الرسائل الست كلها ووصل مؤشر التنظيم إلى <b>100٪</b>. الآن تجد الواجب والشهادة في «مهم» متى أردت، والمشبوه بعيد عنك في «غير مرغوبة».");
+        document.getElementById("exploreRule").classList.add("show");
+      } else {
+        sortHint.textContent = "👆 أحسنت! اختر الرسالة التالية ثم مجلدها";
+        feedback(sortFeedback, true, "✅ <b>صحيح!</b> " + m.why);
+      }
+    } else {
+      btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+      feedback(sortFeedback, false,
+        "🤔 <b>ليس هذا مجلدها.</b> رسالة «" + m.subj + "» من " + m.from +
+        "… فكّر: هل هي مهمة لدراستك؟ أم من صديق؟ أم إعلان متجر؟ أم عرض مشبوه؟ ثم انقر المجلد الصحيح.");
+    }
+  });
+
+  /* ---------- الفخّان ---------- */
+  var bccBox = document.getElementById("bccOptions");
+  bccBox.addEventListener("click", function(e){
+    var btn = e.target.closest(".opt"); if (!btn) return;
+    var ok = btn.getAttribute("data-bcc") === "hidden";
+    markOptions(bccBox, btn, ok);
+    feedback(document.getElementById("bccFeedback"), ok, ok
+      ? "🎉 <b>صحيح!</b> <b>نسخة مخفية · <span class='ltr'>Bcc</span></b> تخفي مستلميها: لا يرى المعلم اسم المدير، ولا يرى المدير بقية المستلمين. أما <b>نسخة · <span class='ltr'>Cc</span></b> فظاهرة يراها الجميع."
+      : "⚠️ <b>هذا هو الفخ!</b> حرف <span class='ltr'>B</span> في <span class='ltr'>Bcc</span> يعني «مخفية»: مستلمو النسخة المخفية لا يظهرون لأي أحد. الذي يظهر للجميع هو <b>نسخة · <span class='ltr'>Cc</span></b> فقط.");
+  });
+  var trashBox = document.getElementById("trashOptions");
+  trashBox.addEventListener("click", function(e){
+    var btn = e.target.closest(".opt"); if (!btn) return;
+    var ok = btn.getAttribute("data-trash") === "kept";
+    markOptions(trashBox, btn, ok);
+    feedback(document.getElementById("trashFeedback"), ok, ok
+      ? "🎉 <b>صحيح!</b> الحذف ينقل الرسالة إلى مجلد <b>المهملات</b> أولًا، فتستطيع استرجاع شهادتك منه. تُحذف نهائيًا بعد فترة، أو إذا حذفتها من المهملات بنفسك."
+      : "⚠️ <b>لا تخف، لم تضِع!</b> الحذف لا يمحو الرسالة فورًا؛ ينقلها إلى مجلد <b>المهملات</b> حيث تبقى فترة يمكنك خلالها استرجاعها، قبل أن تُحذف نهائيًا.");
+  });
+
+  /* ---------- بناء المفهوم: أجزاء الرسالة ---------- */
+  var parts = {
+    address:   {tag:"عنوان البريد · <span class='ltr'>Email Address</span>",
+      text:"عنوان المستلم الذي تصل إليه الرسالة، ويتكوّن من اسم المستخدم ثم علامة <span class='ltr'>@</span> ثم اسم الجهة، مثل: <span class='ltr'>teacher@school.edu.sa</span>. حرف واحد خاطئ في العنوان يعني أن الرسالة لن تصل لصاحبها، فراجعه جيدًا قبل الإرسال."},
+    subject:   {tag:"الموضوع · <span class='ltr'>Subject</span>",
+      text:"عنوان قصير يلخّص الرسالة ويظهر في صندوق الوارد قبل فتحها. الموضوع الواضح — مثل «واجب مهارات رقمية – الدرس الثاني – محمد» — يساعد المستلم على فهم الرسالة من نظرة، ويساعدك على إيجادها بالبحث بعد شهر."},
+    attachment:{tag:"المرفق · <span class='ltr'>Attachment</span>",
+      text:"ملف يُرفق مع الرسالة مثل مستند الواجب أو صورة أو عرض تقديمي، ويظهر بجانبه مشبك 📎. تأكد أنك أرفقت الملف الصحيح فعلًا قبل الإرسال، وانتبه لحجمه فالملفات الكبيرة جدًا قد يرفضها البريد."},
+    cc:        {tag:"نسخة · <span class='ltr'>Cc</span>",
+      text:"إرسال نسخة ظاهرة من الرسالة إلى شخص آخر ليطّلع عليها، مثل المشرف. كل المستلمين يرون أسماء من في خانة النسخة، فاستخدمها حين تريد أن يعرف الجميع أن الرسالة وصلت إليهم."},
+    bcc:       {tag:"نسخة مخفية · <span class='ltr'>Bcc</span>",
+      text:"إرسال نسخة خفية لا يرى مستلموها بعضهم بعضًا، مثل إطلاع مدير المدرسة دون أن يظهر اسمه للمعلم. مفيدة للخصوصية، ولإرسال رسالة واحدة إلى مجموعة كبيرة دون كشف عناوينهم لبعضهم."},
+    spam:      {tag:"الرسائل غير المرغوبة · <span class='ltr'>Spam</span>",
+      text:"رسائل مزعجة أو مشبوهة من مرسلين مجهولين، كعروض الربح الوهمية وطلبات كلمة المرور. مكانها مجلد «الرسائل غير المرغوبة»، ولا تفتح روابطها ولا ترد عليها ولا ترسل بياناتك أبدًا."}
+  };
+  var seenParts = {};
+  function explainPart(part){
+    var p = parts[part]; if (!p) return;
+    seenParts[part] = true;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-part]"), function(el){
+      el.classList.toggle("sel", el.getAttribute("data-part") === part);
+    });
+    var box = document.getElementById("partExplain");
+    box.innerHTML = "<span class='tag'>" + p.tag + "</span><br>" + p.text;
+    box.classList.add("show");
+    var seen = Object.keys(seenParts).length;
+    document.getElementById("partHint").textContent = seen >= 6
+      ? "🎉 تعرّفتَ على أجزاء الرسالة الستة كلها! انتقل للمثال التفاعلي."
+      : "👆 تعرّفتَ على " + seen + " من 6 أجزاء… أكمل البقية";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-part]"), function(el){
+    el.addEventListener("click", function(){ explainPart(el.getAttribute("data-part")); });
+  });
+
+  /* ---------- المثال التفاعلي: 5 خطوات ---------- */
+  var steps = [
+    {title:"الخطوة 1: اكتب عنوان بريد المعلم", hl:"exTo",
+     text:"ابدأ بعنوان البريد الصحيح للمستلم: <span class='ltr'>teacher@school.edu.sa</span>. راجع كل حرف؛ فحرف واحد خاطئ يعني أن واجبك سيذهب لشخص آخر أو لن يصل أصلًا."},
+    {title:"الخطوة 2: اكتب موضوعًا واضحًا", hl:"exSubject",
+     text:"موضوع يدل على الرسالة وصاحبها: «واجب مهارات رقمية – الدرس الثاني – محمد، أول متوسط (أ)». هكذا يعرف معلمك محتواها من نظرة، وتجدها أنت بالبحث بعد شهر."},
+    {title:"الخطوة 3: اكتب نصًّا مهذبًا مختصرًا", hl:"exBody",
+     text:"ابدأ بالسلام والتحية، واذكر طلبك أو غرضك في سطرين واضحين، واختم باسمك وفصلك. الرسالة الرسمية قصيرة ومهذبة، لا طويلة مزدحمة."},
+    {title:"الخطوة 4: أرفق ملف الواجب", hl:"exAttach",
+     text:"اضغط زر الإرفاق 📎 واختر ملف الواجب، ثم تأكد أن اسمه ظهر في الرسالة. أكثر خطأ شائع: إرسال الرسالة ونسيان المرفق!"},
+    {title:"الخطوة 5: راجع، ثم أرسل وتحقّق", hl:"exSend",
+     text:"راجع العنوان والموضوع والنص والمرفق مرة أخيرة، ثم اضغط «إرسال». وبعدها افتح مجلد «المرسلة» لتتحقق أن رسالتك خرجت فعلًا ووصلت لصاحبها."}
+  ];
+  var stepIdx = 0;
+  var stepPrev = document.getElementById("stepPrev");
+  var stepNext = document.getElementById("stepNext");
+  function renderStep(){
+    var st = steps[stepIdx];
+    document.getElementById("stepTitle").textContent = st.title;
+    document.getElementById("stepText").innerHTML = st.text;
+    ["exTo","exSubject","exBody","exAttach","exSend"].forEach(function(id){
+      document.getElementById(id).classList.toggle("hl", id === st.hl);
+    });
+    document.getElementById("exSentOk").classList.toggle("show", stepIdx === steps.length - 1);
+    document.getElementById("stepDots").innerHTML = steps.map(function(_, i){
+      return "<i class='" + (i === stepIdx ? "on" : (i < stepIdx ? "done" : "")) + "'></i>";
+    }).join("");
+    stepPrev.disabled = stepIdx === 0;
+    stepNext.disabled = stepIdx === steps.length - 1;
+    stepNext.textContent = stepIdx === steps.length - 1 ? "أنهيتَ الخطوات 🎉" : "الخطوة التالية ←";
+  }
+  stepPrev.addEventListener("click", function(){ if (stepIdx > 0){ stepIdx--; renderStep(); } });
+  stepNext.addEventListener("click", function(){ if (stepIdx < steps.length - 1){ stepIdx++; renderStep(); } });
+  document.getElementById("stepSkip").addEventListener("click", function(){ show(6); });
+  renderStep();
+
+  /* ---------- التطبيق: 3 مواقف ---------- */
+  var applyData = {
+    "1": {correct:"bcc", msgs:{
+      bcc:"🎉 <b>صحيح!</b> <b>نسخة مخفية · <span class='ltr'>Bcc</span></b> توصل الرسالة للمعلم والمدير دون أن يرى أيٌّ منهما اسم الآخر.",
+      cc:"⚠️ <b>ليس هذا الحل.</b> <b>نسخة · <span class='ltr'>Cc</span></b> ظاهرة: سيرى المعلم اسم المدير ويرى المدير اسم المعلم. للإخفاء استخدم <b>نسخة مخفية · <span class='ltr'>Bcc</span></b>.",
+      subject:"⚠️ <b>الموضوع لا يخفي أحدًا.</b> كتابة الأسماء في الموضوع تُظهرها للجميع ولا تغيّر المستلمين. الأداة الصحيحة هي <b>نسخة مخفية · <span class='ltr'>Bcc</span></b>."}},
+    "2": {correct:"link", msgs:{
+      link:"🎉 <b>صحيح!</b> ضغط الملف يصغّر حجمه، أو ارفعه على التخزين السحابي وأرسل <b>رابط مشاركة</b>؛ فيصل مشروعك دون أن يرفضه البريد.",
+      retry:"⚠️ <b>إعادة الإرسال لا تصغّر الملف.</b> للبريد حدّ لحجم المرفق، فسيُرفض في كل مرة. الحل: الضغط أو رابط مشاركة سحابي.",
+      split:"⚠️ <b>عشرون رسالة تربك المستلم</b> وقد يضيع بعضها. الأذكى: ضغط الملف أو إرسال رابط مشاركته من التخزين السحابي في رسالة واحدة واضحة."}},
+    "3": {correct:"spam", msgs:{
+      spam:"🎉 <b>صحيح!</b> نقل الإعلان المزعج إلى <b>الرسائل غير المرغوبة</b> وحظر مرسله يوقف تكراره ويُبقي صندوقك نظيفًا.",
+      delete:"⚠️ <b>الحذف وحده لا يوقف المرسل</b>؛ سيصلك الإعلان غدًا من جديد. انقله إلى <b>الرسائل غير المرغوبة</b> واحظر مرسله لينتهي الإزعاج.",
+      reply:"⚠️ <b>خطر!</b> الرد على مرسل مجهول يؤكد له أن بريدك نشط فيزيد الإزعاج، وإعطاؤه بياناتك أخطر. الحل الآمن: <b>الرسائل غير المرغوبة</b> وحظر المرسل."}}
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-apply]"), function(box){
+    box.addEventListener("click", function(e){
+      var btn = e.target.closest(".opt"); if (!btn) return;
+      var key = box.getAttribute("data-apply");
+      var val = btn.getAttribute("data-val");
+      var data = applyData[key];
+      markOptions(box, btn, val === data.correct);
+      feedback(document.getElementById("applyFb" + key), val === data.correct, data.msgs[val]);
+    });
+  });
+
+  /* ---------- التحديات والنجوم ---------- */
+  var challengeData = {
+    "1": {correct:"clear", msgs:{
+      clear:"🎉 <b>أحسنت، نجمة لك!</b> الموضوع الواضح يذكر المادة والدرس واسمك وفصلك، فيعرفه معلمك من نظرة وتجده بالبحث بعد شهر في ثوانٍ.",
+      short:"⚠️ <b>«واجب» وحدها لا تكفي.</b> أي واجب؟ ولمن؟ سيضيع بين مئات الرسائل المشابهة. الموضوع الواضح يذكر المادة والدرس واسمك وفصلك.",
+      loud:"⚠️ <b>الصراخ لا يوضح.</b> «مهم جدًا!!!» لا يخبر معلمك بمحتوى الرسالة ولا صاحبها، ويبدو غير رسمي. الموضوع الواضح يذكر المادة والدرس واسمك وفصلك."}},
+    "2": {correct:"sent", msgs:{
+      sent:"🎉 <b>أحسنت، نجمة لك!</b> مجلد <b>«المرسلة»</b> يحتفظ بنسخة من كل رسالة أرسلتها، فوجود واجبك فيه دليلك أنه خرج من بريدك فعلًا.",
+      trash:"⚠️ <b>المهملات للرسائل المحذوفة</b> لا المرسلة. للتحقق من خروج رسالتك افتح مجلد <b>«المرسلة»</b> وابحث عنها فيه.",
+      spam:"⚠️ <b>الرسائل غير المرغوبة</b> للمزعج والمشبوه الوارد إليك، لا لما أرسلته أنت. تحقق في مجلد <b>«المرسلة»</b>."}},
+    "3": {correct:"report", msgs:{
+      report:"🎉 <b>أحسنت، نجمة لك!</b> كلمة المرور لا تُرسل لأحد أبدًا، وعروض الربح من مجهولين احتيال. نقلها إلى <b>الرسائل غير المرغوبة</b> وإخبار معلمك هو التصرف الآمن.",
+      send:"⚠️ <b>خطر كبير!</b> لا جهة صادقة تطلب كلمة مرورك بالبريد؛ إرسالها يسلّم حسابك للمحتال. انقل الرسالة إلى <b>الرسائل غير المرغوبة</b> وأخبر معلمك.",
+      forward:"⚠️ <b>إعادة الإرسال تنشر الاحتيال</b> وتعرّض أصدقاءك للخطر. التصرف الصحيح: لا تفتح روابطها، وانقلها إلى <b>الرسائل غير المرغوبة</b>، وأخبر معلمك."}}
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".challenge .options"), function(box){
+    box.addEventListener("click", function(e){
+      var btn = e.target.closest(".opt"); if (!btn) return;
+      var ch = btn.getAttribute("data-ch");
+      var val = btn.getAttribute("data-val");
+      var data = challengeData[ch];
+      var ok = val === data.correct;
+      markOptions(box, btn, ok);
+      feedback(document.getElementById("fb" + ch), ok, data.msgs[val]);
+      if (ok) awardStar(ch);
+    });
+  });
+
+  /* ---------- الجواز والإغلاق ---------- */
+  function studentName(){ return nameInput.value.trim() || "طالب مدينة المهارات الرقمية"; }
+  function syncPassport(){
+    document.getElementById("passportName").textContent = studentName();
+    renderStamps();
+    renderStars();
+  }
+  nameInput.addEventListener("input", syncPassport);
+
+  document.getElementById("compareBtn").addEventListener("click", function(){
+    document.getElementById("modelAnswer").classList.add("show");
+  });
+  function openPassport(){
+    syncPassport();
+    document.getElementById("passportOpen").classList.add("show");
+  }
+  document.getElementById("openPassportBtn").addEventListener("click", openPassport);
+  document.getElementById("prevPageBtn").addEventListener("click", function(){
+    show(screens.length - 2);
+  });
+  document.getElementById("nextStationBtn").addEventListener("click", function(){
+    document.getElementById("nextStationInfo").style.display = "block";
+  });
+
+  function downloadFile(filename, content, type){
+    var blob = new Blob([content], {type: type});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+  function passportText(){
+    var lines = [
+      "جواز مدينة المهارات الرقمية",
+      "============================",
+      "اسم حامل الجواز: " + studentName(),
+      "اللقب: ساعي بريد رقمي",
+      "النجوم المكتسبة في مكتب البريد: " + stars + " من 3",
+      "",
+      "أختام المحطات:"
+    ];
+    stations.forEach(function(st, i){
+      var filled = (st.state === "done" || st.state === "here");
+      lines.push((i + 1) + ". " + st.name + " — " + (filled ? "مختومة ✓" : "بانتظارك"));
+    });
+    lines.push("", "مهارة مكتب البريد: إرسال رسالة رسمية بموضوع واضح ومرفق، وتنظيم البريد في مجلدات.",
+      "", "درس تفاعلي من إعداد: فهد");
+    return lines.join("\n");
+  }
+  document.getElementById("downloadPassportBtn").addEventListener("click", function(){
+    syncPassport();
+    downloadFile("جواز-مدينة-المهارات-الرقمية.txt", passportText(), "text/plain;charset=utf-8");
+  });
+  document.getElementById("printPassportBtn").addEventListener("click", function(){
+    syncPassport();
+    var stamps = stations.map(function(st){
+      var filled = (st.state === "done" || st.state === "here");
+      return "<div style='display:inline-block;width:130px;margin:8px;padding:18px 6px;border-radius:50%;" +
+        "border:3px " + (filled ? "solid #e23e43;color:#e23e43;background:#fff2f2" : "dashed #b9d9ee;color:#4a6b8a") +
+        ";text-align:center;font-weight:800'>" + st.icon + "<br>" + st.name +
+        "<br>" + (filled ? "✓ مختومة" : "بانتظارك") + "</div>";
+    }).join("");
+    var html = "<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'>" +
+      "<title>جواز مدينة المهارات الرقمية</title></head>" +
+      "<body style='font-family:Tahoma,sans-serif;text-align:center;color:#173a5e;padding:30px'>" +
+      "<h1>🛂 جواز مدينة المهارات الرقمية</h1>" +
+      "<p style='font-size:1.2rem'>اسم حامل الجواز: <b>" + studentName() + "</b></p>" +
+      "<p style='font-size:1.2rem'>اللقب: <b>ساعي بريد رقمي</b> · النجوم: <b>⭐ " + stars + " من 3</b></p>" +
+      "<div>" + stamps + "</div>" +
+      "<p>مهارة مكتب البريد: إرسال رسالة رسمية بموضوع واضح ومرفق، وتنظيم البريد في مجلدات.</p>" +
+      "<p style='color:#4a6b8a;font-weight:700'>درس تفاعلي من إعداد: فهد</p>" +
+      "<p style='color:#4a6b8a'>لطباعة الجواز: افتح هذا الملف في متصفحك ثم اختر «طباعة» من قائمة المتصفح.</p>" +
+      "</body></html>";
+    downloadFile("جواز-مدينة-المهارات-الرقمية-للطباعة.html", html, "text/html;charset=utf-8");
+  });
+
+  /* ---------- بدء رحلة جديدة بتنبيه وتأكيد ---------- */
+  var restartBtn = document.getElementById("restartBtn");
+  var restartArmed = false;
+  restartBtn.addEventListener("click", function(){
+    if (!restartArmed){
+      restartArmed = true;
+      restartBtn.textContent = "متأكد؟ اضغط مرة أخرى لحذف الأختام والنجوم والتقدم ⚠️";
+      setTimeout(function(){
+        restartArmed = false;
+        restartBtn.textContent = "بدء رحلة جديدة";
+      }, 6000);
+      return;
+    }
+    stars = 0; wonChallenges = {};
+    sortedCount = 0; selectedMsg = null;
+    folderCounts = {important:0, friends:0, ads:0, spam:0};
+    messages.forEach(function(m){ m.done = false; });
+    seenParts = {}; stepIdx = 0;
+    renderMessages(); renderFolders(); renderSortMeter(); renderStep(); renderStars();
+    document.getElementById("exploreRule").classList.remove("show");
+    sortHint.textContent = "👆 انقر رسالة أولًا، ثم انقر مجلدها";
+    Array.prototype.forEach.call(document.querySelectorAll(".feedback,.model-answer,.part-explain"), function(el){
+      el.classList.remove("show");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".opt.correct,.opt.wrong"), function(el){
+      el.classList.remove("correct", "wrong");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".challenge.won"), function(el){
+      el.classList.remove("won");
+    });
+    document.getElementById("exitAnswer").value = "";
+    document.getElementById("nextStationInfo").style.display = "none";
+    restartArmed = false;
+    restartBtn.textContent = "بدء رحلة جديدة";
+    syncPassport();
+    show(0);
+  });
+
+  syncPassport();
+  show(0);
+})();
+</script>
+</body>
+</html>
