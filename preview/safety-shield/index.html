@@ -838,23 +838,22 @@ go(0);
 .pp-book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.28) 45%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.28) 55%,transparent);pointer-events:none;z-index:5}
 .pp-page{display:table-cell;width:50%;vertical-align:top;padding:0;overflow:hidden}
 .pp-inner{position:relative;height:178mm;padding:20px 26px;overflow:hidden}
-.pp-cover .pp-inner{padding-top:30mm}
+.pp-cover .pp-inner{padding-top:13mm}
 /* صفحة الغلاف/الهوية */
-.pp-cover{background:radial-gradient(ellipse at 50% 32%,#127a4a 0%,#0b5d3b 45%,#063d26 100%);color:#e9c766;text-align:center;vertical-align:middle}
-.pp-cover::before{content:"";position:absolute;inset:0;opacity:.14;background:repeating-linear-gradient(45deg,transparent 0 22px,#e9c766 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,#e9c766 22px 23px)}
-.pp-frame{position:absolute;inset:14px;border:2px solid #c9a227;border-radius:6px;pointer-events:none}
-.pp-frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,162,39,.75);border-radius:4px}
-.pp-corner{position:absolute;width:16px;height:16px;border:2px solid #e9c766;transform:rotate(45deg);background:#0b5d3b;z-index:2}
-.pp-kingdom{position:relative;font-size:30px;white-space:nowrap;font-weight:800;color:#f2d98c;line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.pp-cover{background:radial-gradient(ellipse at 50% 38%,#0a5a3a 0%,#06452c 55%,#04331f 100%);color:#e9c766;text-align:center;vertical-align:middle}
+.pp-cover::before{content:"";position:absolute;inset:0;opacity:.06;background-image:radial-gradient(rgba(255,255,255,.55) .7px,transparent .8px),radial-gradient(rgba(0,0,0,.6) .7px,transparent .8px);background-size:5px 5px,7px 7px;background-position:0 0,3px 4px}
+.pp-kingdom{position:relative;margin-top:10mm;font-size:34px;white-space:nowrap;font-weight:800;color:#f2d98c;line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .pp-kingdom-en{position:relative;font-size:13px;font-weight:700;letter-spacing:4px;color:#e9c766;direction:ltr}
-.pp-emblem{position:relative;margin:14px 0 6px}
-.pp-pass-ar{position:relative;font-size:30px;font-weight:800;color:#f2d98c;line-height:1.5}
+.pp-emblem{position:relative;margin:0}
+.pp-pass-ar{position:relative;margin-top:17mm;font-size:32px;font-weight:800;color:#f2d98c;line-height:1.5}
 .pp-pass-en{position:relative;font-size:15px;font-weight:700;letter-spacing:9px;color:#e9c766;direction:ltr}
-.pp-divider{position:relative;width:58%;height:2px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:12px 0}
-.pp-edu{position:relative;display:inline-block;border:1.5px solid #e9c766;border-radius:999px;padding:3px 18px;font-weight:800;font-size:14px;color:#fff7dd;background:rgba(0,0,0,.18)}
-.pp-cover-foot{position:relative;margin-top:14px;font-size:14px;font-weight:700;color:#dcefe2;line-height:1.9}
+.pp-epass{position:relative;margin-top:15mm}
+.pp-edu{position:relative;margin-top:6mm;font-weight:700;font-size:11.5px;color:#cfe6d6}
+.pp-cover-foot{position:relative;margin-top:2px;font-size:11px;font-weight:700;color:#a9cbb6;line-height:1.8}
 /* صفحة البيانات */
 .pp-data{background:radial-gradient(circle at 85% 12%,rgba(201,162,39,.16),transparent 42%),repeating-radial-gradient(circle at 50% 130%,transparent 0 26px,rgba(11,93,59,.05) 26px 27px),linear-gradient(160deg,#fffdf4,#f7efd2)}
+.pp-data .pp-inner{padding-left:40px}
+.pp-wave{position:absolute;left:0;top:0;bottom:0;width:15px;overflow:hidden;opacity:.85}
 .pp-data-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #0b5d3b;padding-bottom:8px;margin-bottom:12px}
 .pp-data-head b{color:#0b5d3b;font-size:17px;white-space:nowrap}
 .pp-data-head span{font-size:10px;letter-spacing:2px;color:#7a6414;font-weight:700;direction:ltr}
@@ -878,7 +877,7 @@ go(0);
 .pp-stamp .s-station{font-size:13px}
 .pp-stamp .s-date{font-size:12px;direction:ltr}
 .pp-stamp .s-done{font-size:13px;border-top:1.5px solid rgba(29,111,184,.6);padding-top:2px;margin-top:2px}
-.pp-mrz{position:absolute;left:26px;right:26px;bottom:16px;background:#fffdf4;border-top:2px solid #d8c98a;padding:8px 4px 0;font-family:"Courier New",monospace;font-size:14.5px;font-weight:700;letter-spacing:1.6px;color:#222;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;line-height:1.65}
+.pp-mrz{position:absolute;left:40px;right:26px;bottom:16px;background:#fffdf4;border-top:2px solid #d8c98a;padding:8px 4px 0;font-family:"Courier New",monospace;font-size:14.5px;font-weight:700;letter-spacing:1.6px;color:#222;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;line-height:1.65}
 .pp-mrz small{display:block;font-family:Tajawal,Arial,sans-serif;letter-spacing:0;font-size:10.5px;color:#7a6414;font-weight:700;direction:rtl;text-align:right}
 </style>
 <script>
@@ -904,7 +903,7 @@ var TR={"ا":"A","أ":"A","إ":"I","آ":"A","ب":"B","ت":"T","ث":"TH","ج":"J"
 function latin(s){var o="";for(var i=0;i<s.length;i++){var c=s[i];o+=(TR[c]!==undefined?TR[c]:(/[A-Za-z0-9]/.test(c)?c.toUpperCase():"<"));}return o.replace(/<+/g,"<");}
 function mrzLine(s){s=(s+"<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0,44);return s;}
 function emblemSVG(){
- return '<svg width="128" height="104" viewBox="0 0 128 104" fill="none" stroke="#e9c766" stroke-width="3" stroke-linecap="round" aria-hidden="true">'
+ return '<svg width="74" height="60" viewBox="0 0 128 104" fill="none" stroke="#e9c766" stroke-width="3" stroke-linecap="round" aria-hidden="true">'
  +'<path d="M64 88 V46" stroke-width="4"/>'
  +'<path d="M64 46 C50 30 34 26 20 32 M64 46 C54 26 40 18 26 20 M64 44 C62 24 54 12 44 6 M64 44 C66 24 74 12 84 6 M64 46 C74 26 88 18 102 20 M64 46 C78 30 94 26 108 32"/>'
  +'<circle cx="56" cy="52" r="3.4" fill="#e9c766"/><circle cx="72" cy="52" r="3.4" fill="#e9c766"/><circle cx="64" cy="58" r="3.4" fill="#e9c766"/>'
@@ -928,16 +927,15 @@ function passportHTML(){
  var mrz1=mrzLine("P<SAU"+latin(name)+"<<DIGITAL<CITY");
  var mrz2=mrzLine(no+"<"+(hash(name)%10)+"SAU"+String(now.getFullYear()).slice(2)+pad(now.getMonth()+1,2)+pad(now.getDate(),2)+(hash(station)%10)+"<EDU<<<<<<<<<<<<"+(hash(name+station)%10));
  return '<div class="pp-wrap"><div class="pp-book">'
- +'<div class="pp-page pp-cover"><div class="pp-inner"><div class="pp-frame"></div>'
- +'<span class="pp-corner" style="top:8px;right:8px"></span><span class="pp-corner" style="top:8px;left:8px"></span><span class="pp-corner" style="bottom:8px;right:8px"></span><span class="pp-corner" style="bottom:8px;left:8px"></span>'
+ +'<div class="pp-page pp-cover"><div class="pp-inner">'
+ +'<div class="pp-emblem">'+emblemSVG()+'</div>'
  +'<div class="pp-kingdom">المملكة العربية السعودية</div>'
  +'<div class="pp-kingdom-en">KINGDOM OF SAUDI ARABIA</div>'
- +'<div class="pp-emblem">'+emblemSVG()+'</div>'
  +'<div class="pp-pass-ar">جواز سفر</div><div class="pp-pass-en">PASSPORT</div>'
- +'<div class="pp-divider"></div>'
+ +'<div class="pp-epass"><svg width="46" height="30" viewBox="0 0 46 30" fill="none" stroke="#e9c766" stroke-width="2.4" aria-hidden="true"><rect x="2" y="2" width="42" height="26" rx="3"/><circle cx="23" cy="15" r="6.5"/><path d="M2 15 H16.5 M29.5 15 H44"/></svg></div>'
  +'<div class="pp-edu">نسخة تعليمية · مدينة المهارات الرقمية</div>'
  +'<div class="pp-cover-foot">رحلة التعلم · مهارات رقمية · أول متوسط<br>إعداد: أ/فهد الشمراني</div></div></div>'
- +'<div class="pp-page pp-data"><div class="pp-inner">'
+ +'<div class="pp-page pp-data"><div class="pp-inner"><div class="pp-wave"><svg width="15" height="672" viewBox="0 0 15 672" aria-hidden="true"><defs><pattern id="ppwv" width="15" height="30" patternUnits="userSpaceOnUse"><path d="M15 0 Q1 7.5 15 15 Q1 22.5 15 30" fill="none" stroke="#0b5d3b" stroke-width="2.2"/><path d="M15 0 Q6 7.5 15 15 Q6 22.5 15 30" fill="none" stroke="#0b5d3b" stroke-width="1.2" opacity=".55"/></pattern></defs><rect width="15" height="672" fill="url(#ppwv)"/></svg></div>'
  +'<div class="pp-data-head"><b>جواز مدينة المهارات الرقمية</b><span>DIGITAL SKILLS CITY · EDUCATIONAL</span></div>'
  +'<div class="pp-main"><div class="pp-photo"><svg width="46" height="40" viewBox="0 0 46 40" fill="none" stroke="#0b5d3b" stroke-width="2.6" aria-hidden="true"><circle cx="23" cy="13" r="8"/><path d="M5 38 C9 27 37 27 41 38"/></svg><span class="pp-initials">'+esc(initials)+'</span><small>صورة حامل الجواز</small></div>'
  +'<div class="pp-fields">'
